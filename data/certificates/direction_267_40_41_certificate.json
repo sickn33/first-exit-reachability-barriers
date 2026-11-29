@@ -1,0 +1,11 @@
+{
+  "bounds_passed": true,
+  "energy_upper": 4.05826294229277,
+  "boxes": 60804,
+  "excluded": [
+    267,
+    268,
+    269
+  ],
+  "source": "direction_267_40_41.json"
+}

@@ -1,0 +1,12 @@
+{
+  "bounds_passed": true,
+  "energy_upper": 3.305289932982413,
+  "boxes": 847645,
+  "excluded": [
+    256,
+    257,
+    258,
+    259
+  ],
+  "source": "aniso_256.json"
+}

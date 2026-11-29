@@ -1,0 +1,62 @@
+{
+  "case": 319,
+  "model": "Earth-centred two-body escape at first outbound Laplace SOI crossing",
+  "status": "LOCAL_VERIFIED_MODEL_EXCLUSION",
+  "target_km_s": 1.738,
+  "energy_upper": 6.998499109109649,
+  "vinf_upper_kms": 1.7369343691722212,
+  "proof_box_counts": {
+    "mass_checks": 233566,
+    "mass_checks_natural": 1118945212
+  },
+  "source_witness": "repaired_12_14.json",
+  "sha256": "b477380bf3f6a5aff8314a96da1a3a2fcffc636a4c9617f8f20ed1f56693e408",
+  "initial_margin": 142.76134344537033,
+  "historical": [
+    {
+      "case": 310,
+      "nodes": 12193,
+      "minimum_margin": 3.2622159204009185
+    },
+    {
+      "case": 311,
+      "nodes": 12193,
+      "minimum_margin": 3.2212959698152224
+    },
+    {
+      "case": 312,
+      "nodes": 6638,
+      "minimum_margin": 3.0627786977234086
+    },
+    {
+      "case": 313,
+      "nodes": 6637,
+      "minimum_margin": 2.887643369735755
+    },
+    {
+      "case": 314,
+      "nodes": 6636,
+      "minimum_margin": 2.7045078261952207
+    },
+    {
+      "case": 315,
+      "nodes": 6629,
+      "minimum_margin": 2.18955544093299
+    },
+    {
+      "case": 316,
+      "nodes": 6625,
+      "minimum_margin": 1.0648617627829264
+    },
+    {
+      "case": 317,
+      "nodes": 6616,
+      "minimum_margin": 0.3628131129476444
+    },
+    {
+      "case": 318,
+      "nodes": 4771,
+      "minimum_margin": 0.09494764495737895
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "total_cases": 320,
+  "scalar_bounds": {
+    "chemical_exclusions": 160,
+    "min_chemical_shortfall_km_s": 0.2455813291660256,
+    "min_chemical_shortfall_case": {
+      "case": 0,
+      "engine": "LEROS 1b",
+      "N": 1,
+      "vinf_km_s": 0.0
+    },
+    "electric_all_passing_scalar": 160,
+    "min_all_electric_scalar_margin_km_s": 8.093692493618839,
+    "min_all_electric_scalar_margin_case": {
+      "case": 239,
+      "engine": "HERMeS",
+      "N": 8,
+      "vinf_km_s": 1.738
+    },
+    "electric_barrier_passing_scalar": 23,
+    "min_barrier_excluded_scalar_margin_km_s": 15.809569360166927,
+    "min_barrier_excluded_scalar_margin_case": {
+      "case": 319,
+      "engine": "NEXT-C",
+      "N": 8,
+      "vinf_km_s": 1.738
+    }
+  },
+  "replays": {
+    "verified_total": 137,
+    "regular_or_positive_primer": 118,
+    "zero_orbital_primer": 19,
+    "hermes_verified": 77,
+    "nextc_verified": 60,
+    "equinoctial_replays": {
+      "step_005": {
+        "count": 137,
+        "all_pass": true,
+        "max_abs_radius_m": 58.06338280539157,
+        "max_abs_radius_case": 301,
+        "max_abs_time_s": 0.6522352391368893,
+        "max_abs_time_case": 242,
+        "max_abs_c3_km2_s2": 6.949623431590224e-08
+      },
+      "step_002": {
+        "count": 137,
+        "all_pass": true,
+        "max_abs_radius_m": 58.06401641926527,
+        "max_abs_radius_case": 301,
+        "max_abs_time_s": 0.6522282543368753,
+        "max_abs_time_case": 242,
+        "max_abs_c3_km2_s2": 6.949670386391382e-08
+      }
+    }
+  },
+  "outer_barriers": [
+    {
+      "case": 167,
+      "bound_mm_s": 1362415,
+      "cover_boxes": 3248,
+      "type": "direction"
+    },
+    {
+      "case": 244,
+      "bound_mm_s": 739803,
+      "cover_boxes": 3192,
+      "type": "direction"
+    },
+    {
+      "case": 256,
+      "bound_mm_s": 1193674,
+      "cover_boxes": 1930,
+      "type": "anisotropic"
+    },
+    {
+      "case": 267,
+      "bound_mm_s": 1322669,
+      "cover_boxes": 3248,
+      "type": "direction"
+    },
+    {
+      "case": 278,
+      "bound_mm_s": 1568429,
+      "cover_boxes": 2294,
+      "type": "anisotropic"
+    },
+    {
+      "case": 288,
+      "bound_mm_s": 1573486,
+      "cover_boxes": 3290,
+      "type": "direction"
+    },
+    {
+      "case": 299,
+      "bound_mm_s": 1655593,
+      "cover_boxes": 3314,
+      "type": "direction"
+    },
+    {
+      "case": 309,
+      "bound_mm_s": 1721251,
+      "cover_boxes": 3324,
+      "type": "direction"
+    }
+  ],
+  "outer_total_boxes": 23840,
+  "case319_barrier": {
+    "witness_sha256": "b477380bf3f6a5aff8314a96da1a3a2fcffc636a4c9617f8f20ed1f56693e408",
+    "radial_cells": 12,
+    "direction_cells": 14,
+    "checked_boxes": 233566,
+    "per_radial_row": [
+      416,
+      524,
+      788,
+      2932,
+      19058,
+      21542,
+      14644,
+      7910,
+      6100,
+      5644,
+      11294,
+      142714
+    ],
+    "normalized_energy_upper_exact": "13046883916536281710214644293220650765149242196958411981/1864240276826456812139800251207975402733568000000000000",
+    "speed_upper_mm_s": 1736935,
+    "initial_margin": 142.76134344537033,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "seconds": 2.063
+  },
+  "case319_natural_boxes": 1118945212,
+  "case319_taylor_reduction_factor": 4790.702465256073,
+  "case319_historical_witnesses": [
+    {
+      "case": 310,
+      "nodes": 12193,
+      "minimum_margin": 3.2622159204009185
+    },
+    {
+      "case": 311,
+      "nodes": 12193,
+      "minimum_margin": 3.2212959698152224
+    },
+    {
+      "case": 312,
+      "nodes": 6638,
+      "minimum_margin": 3.0627786977234086
+    },
+    {
+      "case": 313,
+      "nodes": 6637,
+      "minimum_margin": 2.887643369735755
+    },
+    {
+      "case": 314,
+      "nodes": 6636,
+      "minimum_margin": 2.7045078261952207
+    },
+    {
+      "case": 315,
+      "nodes": 6629,
+      "minimum_margin": 2.18955544093299
+    },
+    {
+      "case": 316,
+      "nodes": 6625,
+      "minimum_margin": 1.0648617627829264
+    },
+    {
+      "case": 317,
+      "nodes": 6616,
+      "minimum_margin": 0.3628131129476444
+    },
+    {
+      "case": 318,
+      "nodes": 4771,
+      "minimum_margin": 0.09494764495737895
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "configuration_case": 256,
+  "first_excluded": 256,
+  "cells": 29,
+  "derivative_rectangles": 1157,
+  "terminal_rectangles": 53,
+  "exact": true
+}

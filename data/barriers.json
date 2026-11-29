@@ -1,0 +1,106 @@
+{
+  "167": {
+    "engine": "HERMeS",
+    "N": "1",
+    "max_previous": 1.2,
+    "upper": 1.362414875576747,
+    "excluded": [
+      167,
+      168,
+      169
+    ],
+    "certificate": "direction_167_40_41_certificate.json"
+  },
+  "244": {
+    "engine": "NEXT-C",
+    "N": "1",
+    "max_previous": 0.6,
+    "upper": 0.7398021815857517,
+    "excluded": [
+      244,
+      245,
+      246,
+      247,
+      248,
+      249
+    ],
+    "certificate": "direction_244_40_41_certificate.json"
+  },
+  "256": {
+    "engine": "NEXT-C",
+    "N": "2",
+    "max_previous": 1.0,
+    "upper": 1.1936739971799308,
+    "excluded": [
+      256,
+      257,
+      258,
+      259
+    ],
+    "certificate": "aniso_256_certificate.json"
+  },
+  "267": {
+    "engine": "NEXT-C",
+    "N": "3",
+    "max_previous": 1.2,
+    "upper": 1.3226686016053701,
+    "excluded": [
+      267,
+      268,
+      269
+    ],
+    "certificate": "direction_267_40_41_certificate.json"
+  },
+  "278": {
+    "engine": "NEXT-C",
+    "N": "4",
+    "max_previous": 1.4,
+    "upper": 1.5684286744324643,
+    "excluded": [
+      278,
+      279
+    ],
+    "certificate": "aniso_278_certificate.json"
+  },
+  "288": {
+    "engine": "NEXT-C",
+    "N": "5",
+    "max_previous": 1.4,
+    "upper": 1.573485357529783,
+    "excluded": [
+      288,
+      289
+    ],
+    "certificate": "direction_288_40_41_certificate.json"
+  },
+  "299": {
+    "engine": "NEXT-C",
+    "N": "6",
+    "max_previous": 1.6,
+    "upper": 1.6555927579540661,
+    "excluded": [
+      299
+    ],
+    "certificate": "direction_299_40_41_certificate.json"
+  },
+  "309": {
+    "engine": "NEXT-C",
+    "N": "7",
+    "max_previous": 1.6,
+    "upper": 1.7212502767231013,
+    "excluded": [
+      309
+    ],
+    "certificate": "direction_309_40_41_certificate.json"
+  },
+  "319": {
+    "engine": "NEXT-C",
+    "N": "8",
+    "max_previous": 1.6,
+    "upper": 1.736934369172221,
+    "excluded": [
+      319
+    ],
+    "certificate": "mass_319_certificate.json"
+  }
+}

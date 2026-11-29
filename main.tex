@@ -1,0 +1,411 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,array,xcolor,titlesec,caption}
+\definecolor{ink}{HTML}{152F41}
+\definecolor{teal}{HTML}{066B70}
+\definecolor{copper}{HTML}{B84E24}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Computer-Assisted Barrier Certificates for Certified Non-Reachability in Low-Thrust Orbital Escape}]{hyperref}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\vinf}{v_\infty}
+\newcommand{\Rsoi}{R_{\mathrm{SOI}}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\vspace{-6mm}\sffamily\bfseries\Large Computer-Assisted Barrier Certificates for Certified Non-Reachability in Low-Thrust Orbital Escape\\[3pt]
+\large A Complete Two-Sided Classification of 320 Planar First-Exit Missions}
+\author{Niccolò Lucioli\\[-1pt]\small \href{https://orcid.org/0009-0002-6012-442X}{ORCID 0009-0002-6012-442X}}
+\date{\small 28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In low-thrust trajectory design, failing to find a converged optimal control does not prove that a target state is unreachable, while verifying shooting boundary residuals alone does not prove adherence to Pontryagin's minimum principle. We resolve this asymmetry on a 320-case planar, free-time low-thrust Earth-escape benchmark (two chemical and two electric thrusters, $1$--$8$ units, ten excess speeds $v_\infty \in [0, 1.738]\ \mathrm{km/s}$) terminated at the first outward crossing of the Laplace sphere of influence. Every grid point receives a decisive two-sided classification: either a numerically verified trajectory witness or a formally certified global non-reachability bound valid across all measurable thrust-direction and throttling schedules. Positive reachability yields 137 trajectories verified by independent no-reset equinoctial propagation, including 19 zero-orbital-primer extremals recovered from the unreduced Hamiltonian before primer normalization. Global exclusion combines a closed-form scalar energy--propellant invariant (ruling out all 160 chemical cases) with a decoupled \emph{optimize-then-certify} barrier pipeline closing all 23 remaining electric targets via exact rational Bernstein subdivision and outward-rounded C++17 first-order Taylor intervals. On the tightest boundary (eight NEXT-C units at $1.738\ \mathrm{km/s}$), a four-dimensional mass-dependent biquadratic barrier proves $v_\infty \le 1.736935\ \mathrm{km/s}$ across 233,566 Taylor-interval boxes (a $4,791\times$ reduction over natural interval arithmetic), excluding the target by at least $1.065\ \mathrm{m/s}$.
+\end{abstract}
+
+\section{Introduction}
+Determining whether a spacecraft with limited propellant and thrust can reach a specified orbital energy or escape condition is fundamental to preliminary mission architecture. Traditional trajectory design maps reachability by solving families of optimal control problems across target grids via indirect shooting or direct collocation \cite{leomanni,taheri}. While a converged, physically propagated solution witnesses attainability, solver non-convergence---or a continuation branch that terminates below dry mass---proves nothing about other admissible control histories. Low-thrust escape spirals with hundreds to thousands of revolutions and state path constraints exhibit extreme sensitivity to switching structure, primer singularities, and coordinate conditioning \cite{sidhoum,elango}, making solver failure an unreliable indicator of physical impossibility.
+
+Recent astrodynamics research has approached reachability from complementary perspectives. Vertovec, Ober-Bl\"obaum, and Margellos \cite{vertovec2023} formulate multi-objective state-constrained low-thrust transfers through Hamilton--Jacobi--Bellman quasi-variational inequalities and backward reachable sets. Patel and Subbarao \cite{patel2026} compute finite-horizon low-thrust reachable sets in two-body and cislunar dynamics via zonotopic Taylor-expansion set propagation. Acciarini, Izzo, and Zhang \cite{mim} characterize reachability through a dual Maximum Initial Mass (MIM) optimization at fixed boundary conditions and transfer times, while Wu et al.\ \cite{wu2025} derive analytical maximum hyperbolic excess speed estimates for low-thrust capture. For safety-critical verification in hybrid nonlinear systems, Prajna and Jadbabaie \cite{prajna} introduced barrier certificates---scalar functions whose Lie derivatives prevent trajectories from exiting an invariant set---later paired with polynomial range enclosures in the Bernstein basis \cite{garloff,cargo} and rigorous interval arithmetic \cite{moore} to construct computer-assisted proofs.
+
+None of these prior methods simultaneously addresses free-time first-exit escape, explicit variable-mass propulsion constraints, global exclusion across all measurable controls, and independently executable machine-checkable certification. This paper develops and validates such a two-sided framework for planar, free-time, low-thrust Earth escape up to the first outward crossing of the Laplace sphere of influence (SOI). Unlike fixed-time set propagation or single-branch continuation, our exclusion certificates hold for \emph{every} measurable thrust-direction and throttling schedule $u(t) \in [0,1]$, arbitrary flight duration, and any number of intermediate SOI tangencies prior to exit. Our main contributions are:
+\begin{enumerate}
+    \item \textbf{A four-tier hierarchy of certified escape barriers.} Starting from a regularized scalar energy--propellant inequality, we formulate piecewise-smooth invariant barriers on $(x, s, \tilde{v}_t)$ (radial anisotropic), $(x, z)$ (bilinear directional), and $(x, z, n)$ (4D mass-dependent biquadratic), proving rigorously that strict one-sided decay across closed cells, uniform positivity of $w = \mathcal{U}+2/x$, and throttle affinity guarantee global forward invariance for all measurable controls without $v = 0$ singularity gaps (Section~3 and Appendix~\ref{app:derivation}).
+    \item \textbf{Decoupled synthesis and formal verification.} We separate untrusted numerical barrier discovery---semi-infinite cutting-plane nonlinear programming (CasADi/IPOPT) coupled with a verifier-in-the-loop $L_\infty$ linear-programming repair step---from trusted offline certification using exact rational Bernstein subdivision in \texttt{python-flint} and outward-rounded C++17 first-order Taylor intervals (Section~4).
+    \item \textbf{Separation of physical reachability and zero-orbital-primer extremality.} Across the 137 numerically verified positive witnesses, we decouple physical attainability (checked by no-reset DOP853 equinoctial propagation) from Pontryagin necessary conditions, explaining how evaluating the unreduced Hamiltonian recovers 19 admissible zero-orbital-primer extremals before isolated SOI tangencies (Section~5).
+    \item \textbf{Complete closure of a 320-case benchmark.} Every propulsion--target pair is decisively classified ($137$ numerically verified witnesses, $160$ scalar chemical exclusions, $23$ barrier-certified electric exclusions), resolving the borderline eight-NEXT-C mission target to a $1.065\ \mathrm{m/s}$ certified gap (Section~6) and supplying the certified anchor bounds for cross-design propulsion transfer \cite{transfer_companion}.
+\end{enumerate}
+
+\section{Problem Formulation and Two-Sided Classification}
+\subsection{Physical Dynamics and Boundary Conditions}
+Consider a spacecraft moving under planar two-body Earth gravity with gravitational parameter $\mu = 398600.44\ \mathrm{km^3/s^2}$, Earth surface radius $R_E = 6378.137\ \mathrm{km}$, and standard acceleration $g_0 = 9.80665\ \mathrm{m/s^2}$. The vehicle departs from a prograde circular low Earth orbit of radius $r_0 = 6578.137\ \mathrm{km}$ ($200\ \mathrm{km}$ altitude) with initial mass $M = m_0$ and dry mass $m_d$. Let $(r, \theta)$ denote polar position, $(v_r, v_t)$ the radial and transverse velocity components, $m$ the spacecraft mass, $u(t) \in [0, 1]$ the continuous throttle, and $\boldsymbol{d}(t) = (d_r, d_t) \in S^1$ a unit thrust-direction vector. In dimensional units ($\mathrm{km, s, kg, N}$, with $\kappa = 10^{-3}$), the equations of motion are
+\begin{equation}
+\begin{aligned}
+    \dot{r} &= v_r, & \dot{\theta} &= \frac{v_t}{r}, & \dot{m} &= -\frac{T u}{I_{\mathrm{sp}} g_0}, \\
+    \dot{v}_r &= \frac{v_t^2}{r} - \frac{\mu}{r^2} + \frac{\kappa T u\, d_r}{m}, &
+    \dot{v}_t &= -\frac{v_r v_t}{r} + \frac{\kappa T u\, d_t}{m},
+\end{aligned}
+\label{eq:dim_dyn}
+\end{equation}
+where $T > 0$ is rated maximum thrust and $I_{\mathrm{sp}} > 0$ is constant specific impulse. Admissible trajectories satisfy the path constraints
+\begin{equation}
+    R_E \le r(t) \le \Rsoi \quad \forall t \in [0, t_f], \qquad m(t) \ge m_d,
+\end{equation}
+where $\Rsoi = a_E (\mu/\mu_\odot)^{2/5} = 924646.793434\ \mathrm{km} = 140.56362666731277\,r_0$ is the adopted Laplace sphere of influence ($a_E = 149597870.7\ \mathrm{km}$, $\mu_\odot = 132712440018\ \mathrm{km^3/s^2}$). Final time $t_f > 0$ and terminal longitude $\theta(t_f)$ are free. Termination occurs at the \emph{first outward crossing} of $\Rsoi$, defined by $r(t_f) = \Rsoi$, $v_r(t_f) > 0$, and prescribed hyperbolic excess speed $\vinf \ge 0$:
+\begin{equation}
+    v_r(t_f)^2 + v_t(t_f)^2 - \frac{2\mu}{\Rsoi} = \vinf^2.
+    \label{eq:exit_cond}
+\end{equation}
+Isolated internal tangencies ($r(t_c) = \Rsoi$, $v_r(t_c) = 0$) before $t_f$ are permitted; earlier outward crossings ($r > \Rsoi$) are excluded. For candidate optimal trajectories, the minimized mixed cost is
+\begin{equation}
+    J = m_0 - m(t_f) + \alpha\, t_f, \qquad \alpha = \frac{15}{30.44 \times 86400}\ \mathrm{kg/s}.
+    \label{eq:cost}
+\end{equation}
+
+\subsection{SOI-Normalized Barrier Coordinates and Campaign Grid}
+For barrier analysis, normalize length by $\Rsoi$, velocity by circular speed at the SOI $v_0 = \sqrt{\mu/\Rsoi} \approx 0.656570\ \mathrm{km/s}$, time by $\tau_0 = \Rsoi/v_0$, and mass by dry mass $m_d$. Define dimensionless radius $x = r/\Rsoi$, speed $v = \|\boldsymbol{v}\|/v_0$, radial cosine $z = v_r / v \in [-1, 1]$, normalized radial speed $s = v_r/v_0$, normalized transverse speed $\tilde{v}_t = v_t/v_0$, specific energy $e = v^2 - 2/x$, and mass ratio $n = m/m_d \ge 1$. With dimensionless acceleration and exhaust-speed constants
+\begin{equation}
+    b = \frac{\kappa T \Rsoi^2}{m_d \mu}, \qquad \bar{c} = \frac{\kappa I_{\mathrm{sp}} g_0}{v_0},
+\end{equation}
+differentiating $e$, $x$, $z$, and $n$ with respect to dimensionless time $\tau = t/\tau_0$ yields (for $v > 0$; full derivation in Appendix~\ref{app:derivation})
+\begin{equation}
+\begin{aligned}
+    x' &= v z, \qquad z' = \frac{1-z^2}{v}\Big(\frac{v^2}{x} - \frac{1}{x^2}\Big) + \frac{b u}{n v}\sqrt{1-z^2}\, d_\perp, \\
+    e' &= \frac{2 b u v}{n}\, d_\parallel, \qquad n' = -\frac{b u}{\bar{c}},
+\end{aligned}
+\label{eq:barrier_ode}
+\end{equation}
+where $\boldsymbol{d} = d_\parallel \hat{\boldsymbol{e}}_\parallel + d_\perp \hat{\boldsymbol{e}}_\perp$ ($d_\parallel^2 + d_\perp^2 = 1$) decomposes the unit thrust vector in the local velocity-aligned orthonormal frame with $\hat{\boldsymbol{e}}_\parallel = \boldsymbol{v}/\|\boldsymbol{v}\|$ and $\hat{\boldsymbol{e}}_\perp$ oriented toward $+\hat{\boldsymbol{e}}_r$ so that $\hat{\boldsymbol{e}}_\perp \cdot \hat{\boldsymbol{e}}_r = \sqrt{1-z^2}$. Note that the initial circular orbit lies at $x_0 = r_0/\Rsoi \approx 7.114216\times 10^{-3}$, $z_0 = 0$, $e_0 = -1/x_0 = -\Rsoi/r_0 \approx -140.5636$, and $n_0 = m_0/m_d$.
+
+The classification grid crosses four thruster families (two chemical, two electric; Table~\ref{tab:engines}), $N = 1,\dots,8$ installed units, and ten targets $\vinf \in \{0, 0.2, \dots, 1.6, 1.738\}\ \mathrm{km/s}$ ($320$ total cases). Each configuration carries $1,200\ \mathrm{kg}$ of propellant ($m_0 = m_d + 1200\ \mathrm{kg}$) and electric engines include a $15\ \mathrm{kg/kW}$ power-system mass penalty. A single verified trajectory witness proves attainability (under continuous or binary throttle); excluding a grid point requires proving that \emph{no} admissible control $u \in [0,1]$, $\boldsymbol{d} \in S^1$, and finite $t_f > 0$ can satisfy Eqs.~\eqref{eq:dim_dyn}--\eqref{eq:exit_cond}.
+
+\begin{table}[htbp]
+\centering
+\caption{Thruster parameters per installed unit across the 320-case grid ($m_d = 800 + N(m_e + 15 P_e)\ \mathrm{kg}$, $T = N T_e$).}\label{tab:engines}
+\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Thruster & Class & $T_e$ (N) & $I_{\mathrm{sp}}$ (s) & $m_e$ (kg) & $P_e$ (kW) \\\midrule
+LEROS 1b & Chemical & $635.0$ & $325$ & $4.5$ & $0.0$ \\
+R-4D-15 & Chemical & $490.0$ & $315$ & $3.8$ & $0.0$ \\
+HERMeS & Electric (Hall) & $0.600$ & $3000$ & $30.0$ & $12.5$ \\
+NEXT-C & Electric (Ion) & $0.236$ & $4190$ & $50.0$ & $6.9$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theoretical Foundations of Certified Escape Barriers}
+\subsection{Scalar Energy--Propellant Invariant Bound}
+Before constructing multi-dimensional barriers, we establish a closed-form necessary bound independent of trajectory geometry, switching structure, or flight time.
+\begin{theorem}[Scalar energy--propellant lower bound]
+Along any trajectory satisfying Eq.~\eqref{eq:dim_dyn} with $r(t) \ge R_E$ and $m(t) \ge m_d$ from the circular orbit at $r_0$ to Eq.~\eqref{eq:exit_cond}, let $\epsilon = \|\boldsymbol{v}\|^2/2 - \mu/r$ and $c_e = \kappa I_{\mathrm{sp}} g_0$. Then
+\begin{equation}
+    D_{\min} := \sqrt{\vinf^2 + \frac{2\mu}{R_E}} - \sqrt{\frac{2\mu}{R_E} - \frac{\mu}{r_0}} \;\le\; c_e \ln\!\Big(\frac{m_0}{m_d}\Big) =: D_{\max}.
+    \label{eq:scalar_bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $r(t) \ge R_E$, specific orbital energy satisfies $\epsilon(t) + \mu/R_E = \|\boldsymbol{v}(t)\|^2/2 + \mu(1/R_E - 1/r(t)) \ge \|\boldsymbol{v}(t)\|^2/2 \ge 0$. For any $\delta > 0$, define $Q_\delta(t) = \sqrt{2\epsilon(t) + 2\mu/R_E + \delta^2} > 0$, which satisfies $Q_\delta(t) > \|\boldsymbol{v}(t)\|$. Using $\dot{\epsilon} = \boldsymbol{v} \cdot \boldsymbol{a}_T$ where $\boldsymbol{a}_T = (\kappa T u / m)\boldsymbol{d}$, Cauchy--Schwarz yields
+\begin{equation}
+    \dot{Q}_\delta(t) = \frac{\boldsymbol{v}(t)\cdot \boldsymbol{a}_T(t)}{Q_\delta(t)} \le \frac{\|\boldsymbol{v}(t)\|\, \|\boldsymbol{a}_T(t)\|}{Q_\delta(t)} \le \|\boldsymbol{a}_T(t)\| = -\frac{c_e \dot{m}(t)}{m(t)}.
+\end{equation}
+Integrating over $[0, t_f]$ gives $Q_\delta(t_f) - Q_\delta(0) \le c_e \ln(m_0/m(t_f)) \le D_{\max}$. Letting $\delta \downarrow 0$ and substituting $2\epsilon(0) = -\mu/r_0$ and $2\epsilon(t_f) = \vinf^2$ gives Eq.~\eqref{eq:scalar_bound}.
+\end{proof}
+All 160 chemical cases violate Eq.~\eqref{eq:scalar_bound} unconditionally by at least $D_{\min} - D_{\max} = 0.245581\ \mathrm{km/s}$ ($2.910$ vs.\ $3.155\ \mathrm{km/s}$ for $1\times\text{LEROS 1b}$ at $\vinf=0$). Conversely, all 160 electric cases clear Eq.~\eqref{eq:scalar_bound} by at least $8.093692\ \mathrm{km/s}$ ($11.383$ vs.\ $3.290\ \mathrm{km/s}$ for $8\times\text{HERMeS}$ at $\vinf=1.738\ \mathrm{km/s}$, and by at least $15.809\ \mathrm{km/s}$ across the 23 barrier-excluded electric cases); electric exclusions stem from gravity losses inside $r \le \Rsoi$.
+
+\subsection{Piecewise-Smooth Forward-Invariant Escape Barriers}
+To exclude electric targets that pass Eq.~\eqref{eq:scalar_bound}, we enclose the departure state in a sublevel set $\Omega$ defined in the nonsingular physical state space $\tilde{\boldsymbol{y}} = (x, s, \tilde{v}_t, n)$ (where $v = \sqrt{s^2 + \tilde{v}_t^2}$ and the dynamics have no $1/v$ coordinate singularity). Our barriers take either the direct nonsingular form $\Phi(x, s, \tilde{v}_t)$ (Tier~1) or the energy-ceiling form $\Phi(x, z, e, n) = e - \mathcal{U}(x, z, n)$ (Tiers~2--3) over a compact domain $D_{\mathrm{state}}$ partitioned into finitely many closed rectangular cells $\{\mathcal{C}_k\}$ covering $x \in [x_{\min}, 1+\varepsilon]$ ($x_{\min} < R_E/\Rsoi$, $\varepsilon > 0$).
+\begin{theorem}[Piecewise-smooth invariant barrier for measurable controls]
+Let $\Phi$ be continuous on $D_{\mathrm{state}}$ and $C^1$ on each closed cell $\mathcal{C}_k$, defining $\Omega = \{\tilde{\boldsymbol{y}} : \Phi(\tilde{\boldsymbol{y}}) \le 0\}$ for Tier~1, or $\Omega = \{\tilde{\boldsymbol{y}} : v = 0\} \cup \{\tilde{\boldsymbol{y}} : v > 0,\ e - \mathcal{U}(x, s/v, n) \le 0\}$ for Tiers~2--3. Suppose:
+\begin{enumerate}
+    \item \emph{Initial inclusion:} $\Phi(\boldsymbol{y}_0) < 0$ at the circular departure state;
+    \item \emph{Uniform interior speed positivity (Tiers~2--3):} $w(x, z, n) := \mathcal{U}(x, z, n) + 2/x > 0$ at \emph{every} point of $D_{\mathrm{state}}$ (so by compactness $w \ge w_{\min} > 0$ on $D_{\mathrm{state}}$);
+    \item \emph{Strict one-sided decay:} on every cell $\mathcal{C}_k$ and at every admissible state $\boldsymbol{y} \in \mathcal{C}_k$ with $\Phi(\boldsymbol{y}) = 0$ (evaluated separately using the one-sided partial derivatives $\nabla\Phi|_{\mathcal{C}_k}$ along shared cell faces),
+    \begin{equation}
+        \max_{u \in \{0, 1\},\, \boldsymbol{d} \in S^1} \nabla \Phi|_{\mathcal{C}_k}(\boldsymbol{y}) \cdot \boldsymbol{f}(\boldsymbol{y}, u, \boldsymbol{d}) < 0;
+        \label{eq:barrier_decay}
+    \end{equation}
+    \item \emph{Terminal energy cap:} $\sup\{\, e : \tilde{\boldsymbol{y}} \in \Omega,\, x \in [1-\delta, 1+\delta]\,\} \le E_{\max}$.
+\end{enumerate}
+Then no trajectory governed by Eq.~\eqref{eq:dim_dyn} under any measurable control $(u(\tau), \boldsymbol{d}(\tau)) \in [0,1]\times S^1$ starting at $\tilde{\boldsymbol{y}}_0$ can cross $x = 1$ outward with asymptotic excess speed $\vinf > \sqrt{E_{\max}\mu/\Rsoi}$.
+\end{theorem}
+\begin{proof}
+First consider the $v = 0$ coordinate singularity for Tiers~2--3. Because $w(x, z, n) = \mathcal{U}(x, z, n) + 2/x \ge w_{\min} > 0$ uniformly on $D_{\mathrm{state}}$, every physical state with $v^2 \le w_{\min}/2$ satisfies
+\begin{equation}
+    e - \mathcal{U}(x, z, n) = v^2 - w(x, z, n) \le -\frac{w_{\min}}{2} < 0 \qquad \forall z \in [-1, 1].
+\end{equation}
+Thus every $v = 0$ state lies strictly in the interior of $\Omega$. Define the continuous scalar function $\phi(\tau) := \max(\Phi(\tilde{\boldsymbol{y}}(\tau)),\, -w_{\min}/2)$ for Tiers~2--3 (with $\phi(\tau) := -w_{\min}/2$ whenever $v(\tau)^2 \le w_{\min}/2$), or $\phi(\tau) := \Phi(\tilde{\boldsymbol{y}}(\tau))$ directly for Tier~1.
+
+Because $\boldsymbol{f}(\boldsymbol{y}, u, \boldsymbol{d})$ is affine in $u \in [0,1]$ at fixed $(\boldsymbol{y}, \boldsymbol{d})$, Eq.~\eqref{eq:barrier_decay} holds over all $u \in [0,1]$ by convexity. By continuity of $\nabla\Phi|_{\mathcal{C}_k}$ and compactness of the zero-level intersection in each cell $\mathcal{C}_k$, there exist constants $\eta > 0$ (additionally satisfying $\eta < w_{\min}/4$ for Tiers~2--3) and $\gamma > 0$ such that on the boundary strip $N_\eta = \{\tilde{\boldsymbol{y}} : |\Phi(\tilde{\boldsymbol{y}})| \le \eta\}$, every cell $\mathcal{C}_k \ni \boldsymbol{y}$ satisfies
+\begin{equation}
+    \max_{u \in [0,1],\, \boldsymbol{d} \in S^1} \nabla \Phi|_{\mathcal{C}_k}(\boldsymbol{y}) \cdot \boldsymbol{f}(\boldsymbol{y}, u, \boldsymbol{d}) \le -\gamma < 0.
+    \label{eq:strip_decay}
+\end{equation}
+For Tiers~2--3, every state in $N_\eta$ obeys $v^2 = \Phi + w \ge w_{\min} - \eta > \frac{3}{4}w_{\min} > 0$, so the coordinate map $(x, s, \tilde{v}_t, n) \mapsto (x, z, e, n)$ is $C^\infty$ smooth throughout $N_\eta$ and Eq.~\eqref{eq:barrier_ode} is equivalent to Eq.~\eqref{eq:dim_dyn} there.
+
+Suppose for contradiction that an absolutely continuous trajectory $\tilde{\boldsymbol{y}}(\tau)$ solving Eq.~\eqref{eq:dim_dyn} a.e.\ leaves $\Omega$ on $[0, \tau_f]$. Let $\tau_1 = \inf\{\tau \in [0, \tau_f] : \phi(\tau) > 0\}$. Since $\phi(0) < 0$ and $\phi$ is continuous, $\tau_1 \in (0, \tau_f)$ with $\phi(\tau_1) = 0$, and there exists $\tau_2 \in (\tau_1, \tau_f]$ such that $\phi(\tau_2) > 0$ and $\tilde{\boldsymbol{y}}(\tau) \in N_\eta$ for all $\tau \in [\tau_1, \tau_2]$. Because $\Phi$ is Lipschitz on $N_\eta$ (continuous and $C^1$ on each of finitely many closed cells) and $\tilde{\boldsymbol{y}}$ is absolutely continuous, $\phi$ is absolutely continuous on $[\tau_1, \tau_2]$, hence differentiable at almost every $\tau \in (\tau_1, \tau_2)$ with $\phi(\tau_2) - \phi(\tau_1) = \int_{\tau_1}^{\tau_2} \phi'(\tau)\,\dd\tau$. At every $\tau \in (\tau_1, \tau_2)$ where both $\boldsymbol{y}'(\tau) = \boldsymbol{f}(\boldsymbol{y}(\tau), u(\tau), \boldsymbol{d}(\tau))$ and $\phi'(\tau)$ exist, the pigeonhole principle over the finitely many closed cells $\{\mathcal{C}_k\}$ yields a sequence $h_m \downarrow 0$ and a single cell $\mathcal{C}_k$ containing both $\boldsymbol{y}(\tau)$ and all $\boldsymbol{y}(\tau + h_m)$. By $C^1$ regularity of $\Phi|_{\mathcal{C}_k}$ and Eq.~\eqref{eq:strip_decay},
+\begin{equation}
+    \phi'(\tau) = \lim_{m \to \infty} \frac{\Phi|_{\mathcal{C}_k}(\boldsymbol{y}(\tau+h_m)) - \Phi|_{\mathcal{C}_k}(\boldsymbol{y}(\tau))}{h_m} = \nabla \Phi|_{\mathcal{C}_k}(\boldsymbol{y}(\tau)) \cdot \boldsymbol{y}'(\tau) \le -\gamma.
+\end{equation}
+Integrating over $[\tau_1, \tau_2]$ yields $\phi(\tau_2) = \phi(\tau_2) - \phi(\tau_1) \le -\gamma(\tau_2 - \tau_1) < 0$, contradicting $\phi(\tau_2) > 0$. Hence $\tilde{\boldsymbol{y}}(\tau) \in \Omega$ for all $\tau \in [0, \tau_f]$. At first outward exit across $x = 1$, condition (4) enforces $e(\tau_f) \le E_{\max}$, i.e., $\vinf \le \sqrt{E_{\max}\mu/\Rsoi}$.
+\end{proof}
+
+\subsection{Three-Tier Electric Barrier Hierarchy}
+Theorem~2 is instantiated across three progressively richer coordinate representations matched to the tightness of each configuration's gap.
+
+\paragraph{Tier 1: Radial piecewise-linear anisotropic barrier (cases 256, 278).}
+Using dimensionless radial speed $s = v_r/v_0$ and transverse speed $\tilde{v}_t = v_t/v_0$, let
+\begin{equation}
+    \Phi_1(x, s, \tilde{v}_t) = e - f(x) - g(x)s + h(x)\tilde{v}_t^2 = s^2 + (1+h(x))\tilde{v}_t^2 - \frac{2}{x} - f(x) - g(x)s,
+    \label{eq:aniso_phi}
+\end{equation}
+where $f, g, h$ are continuous piecewise-linear functions on a 30-node radial mesh ($1+h(x) > 0$). On $\Phi_1 = 0$, $\tilde{v}_t^2 = u_{\mathrm{aux}}(x, s) / [x(1+h(x))]$ with $u_{\mathrm{aux}}(x, s) := x(f(x) + g(x)s - s^2) + 2 \ge 0$. Maximizing $\dot{\Phi}_1$ over thrust direction $\boldsymbol{d} \in S^1$ at constant maximum acceleration $b = T\Rsoi^2/(1000 m_d \mu)$ (slightly inflated by $10^{-6}$ for rounding safety) and clearing the positive denominator $\mathrm{den} = x^2(1+h)$ turns the decay inequality into purely polynomial checks in $(x, s)$:
+\begin{equation}
+\begin{aligned}
+    \text{drift}(x,s) &:= (-f' s - g' s^2)\mathrm{den} + g(1+h) + \big(-g + (h' x - 2h)s\big) u_{\mathrm{aux}} < 0, \\
+    \text{drift}(x,s)^2 &> b^2 \Big(\mathrm{den}^2 (2s - g)^2 + 4 x^3 (1+h)^3 u_{\mathrm{aux}}\Big),
+\end{aligned}
+\label{eq:aniso_poly}
+\end{equation}
+on every radial interval whenever $u_{\mathrm{aux}} \ge 0$. Notice that coast decay ($\text{drift} < 0$) is verified simultaneously as a prerequisite to squaring.
+
+\paragraph{Tier 2: Piecewise-bilinear directional barrier (cases 167, 244, 267, 288, 299, 309).}
+When the anisotropic quadratic form in $(s, \tilde{v}_t)$ lacks flexibility near the SOI, we work directly in $(x, z)$ on a $40 \times 41$ mesh ($39 \times 40$ cells) with $\Phi_2(x, z, e) = e - U(x, z)$ and $U(x,z)$ bilinear on each cell. Setting $w = U + 2/x > 0$ and $p = x U + 2 = x w > 0$, dividing Eq.~\eqref{eq:barrier_decay} by $v = \sqrt{w} > 0$ and bounding mass from below by $n \ge 1$ gives the coast drift and worst-direction full-thrust inequality:
+\begin{equation}
+    D := -U_x z - U_z(1-z^2)\frac{x w - 1}{x^2 w} < 0, \qquad
+    D + b\sqrt{4 + \Big(\frac{U_z}{w}\Big)^2(1-z^2)} < 0.
+    \label{eq:dir_ineq}
+\end{equation}
+Clearing the positive denominator $x p$ yields exact bivariate polynomials in the local cell coordinates $(\alpha, \tau) \in [0,1]^2$ for both $D < 0$ and the squared full-thrust condition $D^2 > b^2(4 + (U_z/w)^2(1-z^2))$.
+
+\paragraph{Tier 3: Mass-dependent 4D biquadratic barrier (case 319).}
+For eight NEXT-C units at $1.738\ \mathrm{km/s}$, the mass-independent Tier-1 and Tier-2 barrier families tested above did not close below $1.738\ \mathrm{km/s}$ because replacing $b/n$ by the dry-mass maximum acceleration $b$ everywhere is conservative while the spacecraft still carries propellant inside the deep Earth gravity well. We therefore introduce explicit mass dependence over a boundary layer $n \in [1, 1 + \delta_{\mathrm{span}}]$ ($\delta_{\mathrm{span}} = 0.1$, covering up to $202.8\ \mathrm{kg}$ above dry mass $2,028\ \mathrm{kg}$) on a $12 \times 14$ cell ($25 \times 29$ node) mesh:
+\begin{equation}
+    \mathcal{U}(x, z, n) = \begin{cases}
+        U(x, z) + \dfrac{n - 1}{\delta_{\mathrm{span}}}\big(H(x, z) - U(x, z)\big), & 1 \le n \le 1 + \delta_{\mathrm{span}}, \\[6pt]
+        H(x, z), & n > 1 + \delta_{\mathrm{span}},
+    \end{cases}
+    \label{eq:mass_u}
+\end{equation}
+where $U(x,z)$ and $H(x,z) \le U(x,z)$ are piecewise biquadratic tensor-Lagrange interpolants in $(x, z)$, and $n_0 = 3228/2028 > 1 + \delta_{\mathrm{span}}$. On $\Phi_3 = e - \mathcal{U}(x, z, n) = 0$, $n' = -b u / \bar{c}$ contributes an extra term $-\mathcal{U}_n n' / v = +b u \mathcal{U}_n / (\bar{c}\sqrt{w})$. Because $\mathcal{U}_n = (H - U)/\delta_{\mathrm{span}} \le 0$ inside the layer, a heavier spacecraft (larger $n$) is held to the tighter energy ceiling $H(x,z)$, while consuming propellant ($n$ decreasing toward $1$) relaxes the ceiling upward toward $U(x,z)$; this upward shift enters $\Phi_3'$ as the stabilizing negative term $+b u \mathcal{U}_n / (\bar{c}\sqrt{w}) \le 0$. Three verification modes cover the entire mass range $n \ge 1$ by affinity and monotonicity:
+\begin{itemize}
+    \item \textbf{Mode 0 (Coast, $u = 0$, $n \in [1, 1+\delta_{\mathrm{span}}]$):} $D < 0$ (which also covers $n > 1+\delta_{\mathrm{span}}$ since coast leaves $n$ fixed and $\mathcal{U}$ coincides with $H$);
+    \item \textbf{Mode 1 (Mass-layer burn, $u = 1$, $n \in [1, 1+\delta_{\mathrm{span}}]$):}
+    \begin{equation}
+        D + \frac{b}{n}\sqrt{4 + \Big(\frac{\mathcal{U}_z}{w}\Big)^2(1-z^2)} + \frac{b\,\mathcal{U}_n}{\bar{c}\sqrt{w}} < 0;
+        \label{eq:mass_burn}
+    \end{equation}
+    \item \textbf{Mode 2 (Upper frozen layer, $u = 1$, $n \ge 1 + \delta_{\mathrm{span}}$):} $\mathcal{U}_n = 0$ and $b/n \le b/(1+\delta_{\mathrm{span}})$, so checking Eq.~\eqref{eq:mass_burn} without the $\mathcal{U}_n$ term at $n = 1 + \delta_{\mathrm{span}}$ bounds all larger masses $n > 1 + \delta_{\mathrm{span}}$.
+\end{itemize}
+
+\section{Decoupled Synthesis and Formal Verification Architecture}
+A central design principle of our pipeline is \emph{untrusted synthesis, trusted verification}: nonlinear programming discovers candidate barrier witnesses rapidly in floating-point arithmetic, while completely separate exact-rational or outward-rounded interval kernels check every inequality across the continuum.
+
+\subsection{Hierarchical Cutting-Plane Synthesis and Verifier-in-the-Loop LP Repair}
+Witness generation proceeds in three stages via CasADi/IPOPT:
+\begin{enumerate}
+    \item \emph{Anisotropic radial initialization:} Solve a 30-node logarithmic-radial NLP minimizing exit energy $E$ subject to Eq.~\eqref{eq:aniso_poly} collocated at cell endpoints and midpoints ($25$ quadrature nodes in $s$). This already closes cases 256 and 278.
+    \item \emph{Directional cutting-plane NLP:} Interpolate the Tier-1 surface onto the $40\times 41$ $(x,z)$ grid as a warm start, then solve an iterative semi-infinite NLP (up to 14 rounds) that scans a $31\times 65$ Chebyshev grid per cell, identifies the worst violating point $(\alpha^*, \tau^*)$ of Eq.~\eqref{eq:dir_ineq}, and appends exact cutting-plane constraints until the dense margin falls below $-0.004$.
+    \item \emph{4D biquadratic synthesis and LP repair:} For case 319, initialize $(U, H)$ from the directional witness and solve a cutting-plane NLP on a $12\times 14$ biquadratic grid ($25\times 29$ nodes) with finite-difference smoothness regularization and up to 32 cutting-plane iterations across $(a, t, d)$ in Modes 0--2. When interval verification reveals residual failures in the thin outer radial cell adjacent to the SOI, a verifier-in-the-loop repair script (\texttt{repair\_outer.py}) computes complex-step Jacobians ($10^{-20}i$) of the constraint at every failing box reported by the C++ interval checker and solves an $L_\infty$ linear program (HiGHS) minimizing the maximum absolute node perturbation subject to restoring a safety margin of $-0.0025$. Iteration terminates when the interval checker returns zero failed boxes, producing the verified witness \texttt{repaired\_12\_14.json}.
+\end{enumerate}
+
+\subsection{Exact Rational Bernstein Certification (Cases 167--309)}
+For the eight mass-independent barriers, \texttt{verify\_outer.py} loads the stored binary64 nodal arrays and converts every floating-point entry to its \emph{exact} rational value via \texttt{Fraction.from\_float}, eliminating floating-point interpretation drift. After clearing positive denominators, each cell inequality becomes an exact integer-coefficient bivariate polynomial $P(\alpha, \tau) = \sum_{i,j} c_{ij} \alpha^i \tau^j$ over $(\alpha,\tau)\in [0,1]^2$ using \texttt{python-flint} (\texttt{fmpq\_mpoly}). Converting to the bivariate Bernstein basis
+\begin{equation}
+    P(\alpha, \tau) = \sum_{i=0}^n \sum_{j=0}^m b_{ij} \binom{n}{i}\alpha^i(1-\alpha)^{n-i} \binom{m}{j}\tau^j(1-\tau)^{m-j}
+\end{equation}
+guarantees $\max_{[0,1]^2} P(\alpha,\tau) \le \max_{i,j} b_{ij}$ by the convex-hull property \cite{cargo,garloff}. An implication certificate $\text{domain}(\alpha,\tau) \ge 0 \implies P(\alpha,\tau) < 0$ is discharged whenever either $\max b^{\mathrm{dom}}_{ij} < 0$ (domain empty) or $\max b^P_{ij} < 0$ (property strictly holds); otherwise the box is bisected exactly using integer de Casteljau shifts up to depth 52. Terminal energy across the shell $x \in [0.999999, 1.000001]$ is bounded similarly in exact rationals. Across all eight configurations, exact certification completes in \textbf{23,840} total boxes with zero unresolved branches.
+
+\subsection{Outward-Rounded Taylor Intervals and Exact Cross-Checks (Case 319)}
+For case 319, initial inclusion $H(x_0, 0) > -\Rsoi/r_0$ (margin $142.7613$) and the terminal shell energy cap over $x \in [0.999999, 1.000001]$ across all $14 \times 16 = 224$ angular sub-cells are verified in \textbf{exact rational Bernstein arithmetic} in \texttt{verify.py}, giving the exact rational upper energy bound $E_{\max} \approx 6.99849911$, which converts to $\vinf \le 1.736935\ \mathrm{km/s}$ (rounded upward). Physical parameters $(b, \bar{c})$ are enclosed in narrow IEEE-754 intervals containing the exact rational hardware constants.
+
+Across the interior 3D parameter boxes $(\alpha, \tau, d) \in [-1,1]^2 \times [0,1]$ in each of the $12\times 14 = 168$ spatial cells and all three modes, the C++17 kernel \texttt{mass\_taylor.cpp} (compiled without fast-math or fused multiply-add contraction: \texttt{-fno-fast-math -ffp-contract=off}) performs outward-rounded IEEE-754 binary64 interval arithmetic via \texttt{std::nextafter}. To overcome the wrapping effect of naive interval evaluation, each undecided box is additionally enclosed using forward-mode automatic differentiation to form a first-order centered Taylor form:
+\begin{equation}
+    f(\boldsymbol{\xi}) \in f(\boldsymbol{\xi}_c) + \sum_{k=1}^3 \nabla_k f(\boldsymbol{\Xi}) \cdot (\Xi_k - \xi_{c,k}),
+\end{equation}
+and bisected along the coordinate axis with largest sensitivity contribution $|\nabla_k f| \cdot \mathrm{width}(\Xi_k)$. As confirmed in Table~\ref{tab:319_effort}, this Taylor enclosure reduces the verification count from \textbf{1,118,945,212} boxes under natural interval evaluation to \textbf{233,566} boxes---a \textbf{$4,790.7\times$ reduction}, executing in \textbf{$1.49\ \mathrm{s}$} on four threads. Notice that \textbf{$142,714$ boxes ($61.1\%$)} concentrate in radial cell 12 abutting $x = 1$, where the trajectory approaches the SOI boundary and margin is tightest. An independent exact rational 3D Bernstein cross-check (\texttt{exact\_last\_tile.py}) additionally certifies the tightest outer slice ($\alpha \in [14/16, 1]$, $\tau \in [2/8, 3/8]$) across 32 mass slabs plus the frozen upper layer using the convexity lower bound $1/\sqrt{w} \ge (3\lambda^2 - w)/(2\lambda^3)$.
+
+\section{Positive Reachability Witnesses and the Zero-Orbital-Primer Regime}
+\subsection{Physical Attainability, No-Reset Replay, and Pontryagin Conditions}
+It is important to separate two distinct claims for positive cases: \emph{physical reachability} requires only an admissible control history satisfying the equations of motion~\eqref{eq:dim_dyn}, path constraints, and exit condition~\eqref{eq:exit_cond}, whereas \emph{extremality} requires additionally satisfying Pontryagin's minimum principle (PMP) for the mixed cost~\eqref{eq:cost}.
+
+To verify physical reachability independently of the indirect shooting grid, every exported control history (represented by piecewise Chebyshev steering polynomials) is propagated from the circular initial state $(r_0, 0, 0, \sqrt{\mu/r_0}, m_0)$ with \emph{no state resets} at intermediate shooting nodes. Using an independent C++17 DOP853 integrator in inertial equinoctial elements at maximum longitude steps $0.005$ and $0.002\ \mathrm{rad}$, all 137 trajectories satisfy every physical acceptance gate ($\le 100\ \mathrm{m}$ terminal radius, $\le 1\ \mathrm{s}$ elapsed time, $\le 10^{-6}\ \mathrm{km^2/s^2}$ terminal $C_3$, and $m(t_f) - m_d \ge 19.134\ \mathrm{kg}$). First-exit compliance ($R_E \le r(t) \le \Rsoi$ prior to terminal outward crossing $v_r(t_f) > 0$) is enforced in the shooting verification to normalized equality tolerance $10^{-8}$ at all interior nodes and isolated tangency contacts ($r(t_c) = \Rsoi$, $v_r(t_c) = 0$, $\ddot{r}(t_c) \le 0$), and checked across all 137 no-reset replays (\texttt{within\_physical\_replay\_gates = true} at both step sizes). Because an exact grazing tangency has zero geometric margin against floating-point overshoot during unguided propagation, the companion note \cite{transfer_companion} additionally demonstrates on the borderline Case 179 flight that a $0.0660^\circ$ minimum-norm steering adjustment introduces a $5.000\ \mathrm{km}$ inward apogee clearance, keeping $r(t) < \Rsoi$ strictly until the single final outward exit ($v_r(t_f) = 1.848\ \mathrm{km/s}$). At $0.002\ \mathrm{rad}$, the largest absolute terminal-radius discrepancy across all 137 witnesses is $58.064\ \mathrm{m}$ (Case 301) and the largest elapsed-time discrepancy is $0.6522\ \mathrm{s}$ (Case 242; Figure~\ref{fig:replay_errors}). These independent double-precision replays provide strong numerical verification of attainability; unlike the formal barrier proofs of Sections~3--4, they are not validated interval ODE enclosures.
+
+As an additional optimality audit of how the 137 witnesses were generated, we check normal PMP necessary conditions \cite{liberzon}. Normalizing Eq.~\eqref{eq:dim_dyn} by $L = r_0$, $V = \sqrt{\mu/L}$, $T_0 = L/V$, and $M = m_0$, with $A = \kappa T T_0 / (MV)$, $c = \kappa I_{\mathrm{sp}} g_0 / V$, and $\beta = \alpha T_0 / M$, the Hamiltonian takes the form
+\begin{equation}
+    H = \beta + \lambda_r v_r + \lambda_{v_r}\Big(\frac{v_t^2}{r} - \frac{1}{r^2}\Big) - \lambda_{v_t}\frac{v_r v_t}{r} + A u\Big(\frac{\boldsymbol{\lambda}_v \cdot \boldsymbol{d}}{m} - \frac{\lambda_m}{c}\Big),
+    \label{eq:pmp_ham}
+\end{equation}
+where $\boldsymbol{\lambda}_v = (\lambda_{v_r}, \lambda_{v_t})$ is the velocity costate (negative primer vector). When $\|\boldsymbol{\lambda}_v\| > 0$, minimizing $H$ over $\boldsymbol{d} \in S^1$ yields $\boldsymbol{d}^* = -\boldsymbol{\lambda}_v / \|\boldsymbol{\lambda}_v\|$, switching function $S = -\|\boldsymbol{\lambda}_v\|/m - \lambda_m/c$, and bang--bang throttle $u^* = 1$ for $S < 0$, $u^* = 0$ for $S > 0$. Free terminal time and longitude give $H(t_f) = 0$ and $\lambda_\theta \equiv 0$; with inactive dry mass, $\lambda_m(t_f) = -1$ and $\lambda_{v_r}(t_f) v_t(t_f) - \lambda_{v_t}(t_f) v_r(t_f) = 0$. At an isolated interior SOI tangency to the pure state constraint $g(r) = r/R - 1 \le 0$ ($R = \Rsoi/L$), contact requires $g(t_c) = 0$, $\dot{g}(t_c) = v_r(t_c)/R = 0$, and inward curvature $\ddot{g}(t_c) \le 0$; the augmented stationarity condition produces a jump only in the radial position costate,
+\begin{equation}
+    \lambda_r(t_c^+) = \lambda_r(t_c^-) - \frac{\eta}{R}, \qquad \eta \ge 0,
+    \label{eq:soi_jump}
+\end{equation}
+while $\lambda_{v_r}$, $\lambda_{v_t}$, $\lambda_m$, and $H$ remain continuous across $t_c$. Endpoint shooting residual closure alone does not ensure extremality: one archived rejected eight-HERMeS candidate closes all shooting boundary and switching equalities below $1.69\times 10^{-12}$ yet violates the switching-function sign $S$ inside arcs by $0.1067$ (against a $10^{-6}$ gate).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/replay_errors.pdf}
+\caption{Absolute terminal-radius discrepancy across all 137 positive reachability witnesses under no-reset equinoctial DOP853 propagation at maximum longitude step $0.002\ \mathrm{rad}$. Every witness passes the $100\ \mathrm{m}$ acceptance gate.}\label{fig:replay_errors}
+\end{figure}
+
+\subsection{Optimal-Control Structure: The Zero-Orbital-Primer Regime (19 Cases)}
+Dividing by $\|\boldsymbol{\lambda}_v\|$ in $\boldsymbol{d}^* = -\boldsymbol{\lambda}_v/\|\boldsymbol{\lambda}_v\|$ implicitly assumes a nonzero primer across all powered arcs. For 19 high-energy electric cases bordering the reachability boundary (e.g., Cases 165--166, 178--179, 241--243, and 318), direct application of that normalized formula fails, even though physically admissible escape trajectories exist. Returning to the unreduced Hamiltonian~\eqref{eq:pmp_ham} reveals an exact admissible pre-contact adjoint solution on $[0, t_c^-]$:
+\begin{equation}
+    \boldsymbol{\lambda}_{\mathrm{orb}}(t) \equiv \boldsymbol{0}, \qquad \lambda_m(t) \equiv +\frac{\beta c}{A} > 0, \qquad t \in [0, t_c^-].
+    \label{eq:zero_primer}
+\end{equation}
+Because $\partial H / \partial (r, v_r, v_t, m) = \boldsymbol{0}$ along Eq.~\eqref{eq:zero_primer}, the adjoint equations $\dot{\boldsymbol{\lambda}}_{\mathrm{orb}} = \boldsymbol{0}$ and $\dot{\lambda}_m = 0$ are satisfied identically on $[0, t_c^-]$. Substituting Eq.~\eqref{eq:zero_primer} into Eq.~\eqref{eq:pmp_ham} leaves $H = \beta(1 - u)$ independent of thrust direction $\boldsymbol{d}$ with strictly negative switching function $S = -\beta/A < 0$, uniquely selecting full thrust $u^* = 1$ with $H \equiv 0$, while any unit steering history $\boldsymbol{d}(t)$ attains the same instantaneous Hamiltonian minimum.
+
+At the isolated SOI tangency $t_c$, the jump~\eqref{eq:soi_jump} sets $\lambda_r(t_c^+) = -\eta/R < 0$ (with $\eta > 0$) while preserving continuity of $\lambda_{v_r}(t_c^+) = \lambda_{v_t}(t_c^+) = 0$, $\lambda_m(t_c^+) = \beta c/A$, and $H(t_c^+) = H(t_c^-) = 0$. Immediately after contact, $\dot{\lambda}_{v_r} = -\partial H / \partial v_r = -\lambda_r > 0$ activates nonzero orbital adjoints on $[t_c^+, t_f]$, transitioning smoothly into a regular primer-steered final escape arc. Physically, $\lambda_m > 0$ reflects that shedding propellant at full thrust during the early sub-SOI spiral raises thrust-to-mass ratio $T/m$ so the vehicle can satisfy $r \le \Rsoi$ and reach the target energy after $t_c$. This differs from a singular throttle arc ($S \equiv 0$, where $u$ is undetermined): here $S < 0$ determines $u^* = 1$ unambiguously while the state dynamics and contact geometry select the steering trajectory. Evaluating Eq.~\eqref{eq:pmp_ham} directly together with Eq.~\eqref{eq:soi_jump} and independent no-reset replays classifies all 19 trajectories---including Case 179 and Case 318---as both physically verified reachability witnesses and admissible PMP extremals (without claiming global optimality over all possible initial primers).
+
+\section{Complete 320-Case Classification and Quantitative Results}
+Table~\ref{tab:summary} and Figure~\ref{fig:grid} summarize the complete classification of all 320 propulsion--target pairs: \textbf{137} verified reachability witnesses ($118$ regular/positive-primer extremals and $19$ zero-orbital-primer extremals; $77/80$ HERMeS, $60/80$ NEXT-C), \textbf{160} scalar chemical exclusions, and \textbf{23} barrier-certified electric exclusions, leaving \textbf{zero unresolved cases}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete two-sided classification across the 320-case grid.}\label{tab:summary}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Thruster family & Grid size & Witnesses (Reg.\ / Zero-primer) & Scalar $\Delta v$ exclusions & Barrier exclusions \\\midrule
+LEROS 1b & $80$ & $0$ ($0\ /\ 0$) & $80$ & $0$ \\
+R-4D-15 & $80$ & $0$ ($0\ /\ 0$) & $80$ & $0$ \\
+HERMeS & $80$ & $77$ ($72\ /\ 5$) & $0$ & $3$ \\
+NEXT-C & $80$ & $60$ ($46\ /\ 14$) & $0$ & $20$ \\\midrule
+Total & $320$ & $137$ ($118\ /\ 19$) & $160$ & $23$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/grid.pdf}
+\caption{Complete 320-case reachability atlas. Every cell corresponds to one thruster unit count $N \in \{1,\dots,8\}$ and target $\vinf \in \{0, 0.2, \dots, 1.6, 1.738\}\ \mathrm{km/s}$.}\label{fig:grid}
+\end{figure}
+
+Table~\ref{tab:barriers} and Figure~\ref{fig:reachability} detail all nine electric configurations exhibiting at least one excluded target. Together, two anisotropic barriers (4,224 boxes), six directional barriers (19,616 boxes), and one 4D mass-dependent barrier (233,566 boxes) certify non-reachability across all 23 remaining electric pairs.
+
+\begin{table}[htbp]
+\centering
+\caption{All nine certified electric reachability bounds at first outward SOI exit. Upper bounds are rounded upward to integer $\mathrm{mm/s}$. Barrier tiers: [A] Anisotropic $(x,s,\tilde{v}_t)$, [D] Directional $(x,z)$, [M] Mass-dependent $(x,z,n)$.}\label{tab:barriers}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lclrrrrr@{}}\toprule
+Configuration & Tier & Excluded cases & Max verified & Upper bound & First excluded & Min.\ gap & Boxes \\\midrule
+$1 \times \text{HERMeS}$ & [D] & $167$--$169$ ($3$) & $1.200$ km/s & $1.362415$ km/s & $1.400$ km/s & $37.585$ m/s & $3,248$ \\
+$1 \times \text{NEXT-C}$ & [D] & $244$--$249$ ($6$) & $0.600$ km/s & $0.739803$ km/s & $0.800$ km/s & $60.197$ m/s & $3,192$ \\
+$2 \times \text{NEXT-C}$ & [A] & $256$--$259$ ($4$) & $1.000$ km/s & $1.193674$ km/s & $1.200$ km/s & $6.326$ m/s & $1,930$ \\
+$3 \times \text{NEXT-C}$ & [D] & $267$--$269$ ($3$) & $1.200$ km/s & $1.322669$ km/s & $1.400$ km/s & $77.331$ m/s & $3,248$ \\
+$4 \times \text{NEXT-C}$ & [A] & $278$--$279$ ($2$) & $1.400$ km/s & $1.568429$ km/s & $1.600$ km/s & $31.571$ m/s & $2,294$ \\
+$5 \times \text{NEXT-C}$ & [D] & $288$--$289$ ($2$) & $1.400$ km/s & $1.573486$ km/s & $1.600$ km/s & $26.514$ m/s & $3,290$ \\
+$6 \times \text{NEXT-C}$ & [D] & $299$ ($1$) & $1.600$ km/s & $1.655593$ km/s & $1.738$ km/s & $82.407$ m/s & $3,314$ \\
+$7 \times \text{NEXT-C}$ & [D] & $309$ ($1$) & $1.600$ km/s & $1.721251$ km/s & $1.738$ km/s & $16.749$ m/s & $3,324$ \\
+$8 \times \text{NEXT-C}$ & [M] & $319$ ($1$) & $1.600$ km/s & $1.736935$ km/s & $1.738$ km/s & $1.065$ m/s & $233,566$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/reachability.pdf}
+\caption{Reachability intervals for the nine bounded electric configurations. Circles show highest verified grid targets, vertical ticks show certified barrier upper bounds, and crosses mark the first excluded targets.}\label{fig:reachability}
+\end{figure}
+
+\subsection{Anatomy of the Tightest Boundary: Cases 318 and 319}
+At eight NEXT-C units ($T = 1.888\ \mathrm{N}$, $M = 3228\ \mathrm{kg}$, $m_d = 2028\ \mathrm{kg}$), Case 318 reaches $\vinf = 1.600\ \mathrm{km/s}$ in $228.68\ \mathrm{days}$ consuming $907.82\ \mathrm{kg}$ via an intermediate SOI tangency $18.7\ \mathrm{days}$ prior to departure (Fig.~\ref{fig:case318}). Directly continuing this branch to $\vinf = 1.738\ \mathrm{km/s}$ achieves the target energy (shooting residual $1.95\times 10^{-11}$) but violates dry mass by $16.737\ \mathrm{kg}$, ruling out only that single extremal family. The verified 4D mass-dependent barrier closes the entire admissible set by proving $\vinf \le 1.736935\ \mathrm{km/s}$---at least \textbf{$1.065\ \mathrm{m/s}$} below the target (Fig.~\ref{fig:case318}B).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/case318_319.pdf}
+\caption{Panel A: Verified eight-NEXT-C escape spiral (Case 318, $\vinf = 1.600\ \mathrm{km/s}$) showing intermediate SOI tangency and first outward exit. Panel B: Certified exclusion gap for Case 319 ($1,736.935\ \mathrm{m/s}$ vs.\ $1,738.000\ \mathrm{m/s}$, $1.065\ \mathrm{m/s}$ margin).}\label{fig:case318}
+\end{figure}
+
+Figure~\ref{fig:mass319} exposes the physical mechanism and numerical cost of the 4D mass barrier. In Panel A, the mass-layer drop $U(x,z) - H(x,z) > 0$ concentrates tightening in the high-radius outer region ($x > 0.1$) and near positive radial cosines where residual propellant mass governs final escape acceleration. Panel B shows the adaptive Taylor subdivision effort across the 12 radial partition cells: while inner spirals near LEO need only $416$--$788$ boxes, $142,714$ boxes ($61.1\%$) accumulate in Cell 12 adjacent to the SOI where the barrier lies within $1.065\ \mathrm{m/s}$ of the target. As an independent sanity check across all nine historical eight-NEXT-C flights (Cases 310--318, $\vinf = 0$ to $1.600\ \mathrm{km/s}$; Table~\ref{tab:319_effort}), every trajectory remains strictly inside $\Phi_3 = e - \mathcal{U}(x,z,n) \le 0$ at every archived node, with minimum normalized energy margin decreasing monotonically from $3.2622$ (Case 310) down to $0.09495$ (Case 318).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/mass_barrier_319.pdf}
+\caption{Panel A: Mass-layer energy drop $U(x,z) - H(x,z)$ across $n \in [1, 1.1]$ for Case 319. Panel B: Distribution of the 233,566 verified Taylor-interval boxes across the 12 radial partition cells from LEO to SOI.}\label{fig:mass319}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Consistency of the Case 319 4D mass barrier across all nine verified eight-NEXT-C flights (left) and interval enclosure comparison (right).}\label{tab:319_effort}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{\hspace{4.5mm}}lr@{}}\toprule
+Cases & $\vinf$ (km/s) & Nodes & Min.\ margin & Case 319 verification metric & Value \\\midrule
+$310$--$311$ & $0.0$--$0.2$ & $12,193$ & $3.2622$--$3.2213$ & Natural interval (\texttt{mass\_verify}) & $1,118,945,212$ boxes \\
+$312$--$314$ & $0.4$--$0.8$ & $6,636$--$6,638$ & $3.0628$--$2.7045$ & First-order Taylor (\texttt{mass\_taylor}) & $233,566$ boxes \\
+$315$--$316$ & $1.0$--$1.2$ & $6,625$--$6,629$ & $2.1896$--$1.0649$ & Interval count reduction & $4,790.7\times$ \\
+$317$ & $1.4$ & $6,616$ & $0.3628$ & Initial-orbit rational margin & $142.7613$ \\
+$318$ & $1.6$ & $4,771$ & $0.09495$ & Terminal shell bound (exact $\mathbb{Q}$) & $1.736935\ \mathrm{km/s}$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Limitations, and Reproducibility}
+The two-sided framework developed here separates what an optimizer fails to converge on from what physics forbids. Once a baseline configuration carries a verified upper bound (such as the nine entries in Table~\ref{tab:barriers}), a companion note \cite{transfer_companion} establishes exact rational conditions under which that certificate transfers across propulsion redesigns with different thrust, mass ratios, and specific impulse without recomputing new barrier surfaces.
+
+Several modeling and rigor boundaries apply. All trajectories and bounds govern planar two-body Earth escape up to first outward crossing of the adopted Laplace SOI with constant $I_{\mathrm{sp}}$ and unconstrained planar thrust steering; eclipses, atmospheric drag, lunar/solar perturbations, and three-dimensional heliocentric rendezvous phases are excluded. Furthermore, negative and positive evidence carry distinct formal status: the 160 scalar exclusions and 23 barrier exclusions are machine-checked global proofs within the stated planar first-exit dynamics, whereas the 137 positive witnesses are verified numerically via independent double-precision no-reset propagations (rather than validated interval ODE enclosures) and satisfy normal PMP necessary conditions rather than global optimality.
+
+All scalar checks, exact \texttt{python-flint} Bernstein proofs (23,840 boxes), C++17 Taylor-interval checks for Case 319 (233,566 boxes; witness SHA-256 \texttt{b477380bf3f6a5af...}), 137-case no-reset replay audits, and publication figures run offline via a single entry point (\texttt{verification/verify\_all.py} and \texttt{make\_figures.py}) from the self-contained verification archive containing all barrier nodal coefficients, grid definitions, verifier source files, and dependency specifications. The \href{https://github.com/sickn33/first-exit-reachability-barriers/tree/v1.0.0}{v1.0.0 reproduction artifact} includes the manuscript, data, verifiers, instructions, and SHA-256 checksums. See also the \href{https://github.com/sickn33/propulsion-certificate-transfer/tree/v1.0.0}{companion artifact}.
+
+\appendix
+\section{Derivation of Normalized Barrier Dynamics and Verifier Inequalities}\label{app:derivation}
+Starting from Eq.~\eqref{eq:dim_dyn} with dimensionless variables $x = r/\Rsoi$, $s = v_r/v_0$, $\tilde{v}_t = v_t/v_0$, $v = \sqrt{s^2 + \tilde{v}_t^2}$, $e = v^2 - 2/x$, $n = m/m_d$, and $\tau = t/\tau_0$ ($\tau_0 = \Rsoi/v_0$, $v_0 = \sqrt{\mu/\Rsoi}$), the nonsingular polar equations of motion are
+\begin{equation}
+    x' = s, \qquad s' = \frac{\tilde{v}_t^2}{x} - \frac{1}{x^2} + \frac{b u}{n}\, d_r, \qquad
+    \tilde{v}_t' = -\frac{s \tilde{v}_t}{x} + \frac{b u}{n}\, d_t, \qquad n' = -\frac{b u}{\bar{c}}.
+    \label{eq:app_polar}
+\end{equation}
+Because $e = s^2 + \tilde{v}_t^2 - 2/x$, differentiating Eq.~\eqref{eq:app_polar} cancels the conservative terms identically:
+\begin{equation}
+    e' = 2 s s' + 2 \tilde{v}_t \tilde{v}_t' + \frac{2 s}{x^2} = \frac{2 b u}{n}(s d_r + \tilde{v}_t d_t).
+\end{equation}
+For $v > 0$, define $z = s/v \in [-1,1]$ (so $|\tilde{v}_t|/v = \sqrt{1-z^2}$) and introduce the velocity-aligned orthonormal basis $\hat{\boldsymbol{e}}_\parallel = (s/v)\hat{\boldsymbol{e}}_r + (\tilde{v}_t/v)\hat{\boldsymbol{e}}_\theta$ and $\hat{\boldsymbol{e}}_\perp$ orthogonal to $\hat{\boldsymbol{e}}_\parallel$ oriented toward $+\hat{\boldsymbol{e}}_r$ so that $\hat{\boldsymbol{e}}_\perp \cdot \hat{\boldsymbol{e}}_r = \sqrt{1-z^2}$ (i.e., $\hat{\boldsymbol{e}}_\perp = \sigma[(\tilde{v}_t/v)\hat{\boldsymbol{e}}_r - (s/v)\hat{\boldsymbol{e}}_\theta]$ with $\sigma = \mathrm{sgn}(\tilde{v}_t) \in \{\pm 1\}$ when $\tilde{v}_t \ne 0$, and arbitrary unit vector orthogonal to $\hat{\boldsymbol{e}}_r$ when $\tilde{v}_t = 0$, where $\sqrt{1-z^2}=0$). Writing $\boldsymbol{d} = d_\parallel \hat{\boldsymbol{e}}_\parallel + d_\perp \hat{\boldsymbol{e}}_\perp$ gives $s d_r + \tilde{v}_t d_t = v d_\parallel$ and $d_r = z d_\parallel + \sqrt{1-z^2}\, d_\perp$. Therefore
+\begin{equation}
+    e' = \frac{2 b u v}{n}\, d_\parallel, \qquad
+    v' = \frac{s s' + \tilde{v}_t \tilde{v}_t'}{v} = -\frac{z}{x^2} + \frac{b u}{n}\, d_\parallel,
+\end{equation}
+and differentiating $z = s/v$ yields
+\begin{equation}
+\begin{aligned}
+    z' = \frac{s' v - s v'}{v^2} &= \frac{1}{v}\!\left[\frac{v^2(1-z^2)}{x} - \frac{1}{x^2} + \frac{b u}{n}\big(z d_\parallel + \sqrt{1-z^2}\, d_\perp\big)\right] - \frac{z}{v}\!\left[-\frac{z}{x^2} + \frac{b u}{n}\, d_\parallel\right] \\
+    &= \frac{1-z^2}{v}\!\left(\frac{v^2}{x} - \frac{1}{x^2}\right) + \frac{b u}{n v}\sqrt{1-z^2}\, d_\perp,
+\end{aligned}
+\end{equation}
+recovering Eq.~\eqref{eq:barrier_ode}.
+
+For Tiers~2 and~3 with $\Phi = e - \mathcal{U}(x, z, n) = 0$ and $w = \mathcal{U} + 2/x = v^2 > 0$, dividing $\Phi' = e' - \mathcal{U}_x x' - \mathcal{U}_z z' - \mathcal{U}_n n'$ by $v = \sqrt{w}$ gives
+\begin{equation}
+    \frac{\Phi'}{v} = \underbrace{-\mathcal{U}_x z - \mathcal{U}_z(1-z^2)\frac{x w - 1}{x^2 w}}_{D}
+    + \frac{b u}{n}\!\left(2 d_\parallel - \frac{\mathcal{U}_z}{w}\sqrt{1-z^2}\, d_\perp\right) + \frac{b u\,\mathcal{U}_n}{\bar{c}\sqrt{w}}.
+\end{equation}
+Maximizing over $(d_\parallel, d_\perp) \in S^1$ by Cauchy--Schwarz produces $\sqrt{4 + (\mathcal{U}_z/w)^2(1-z^2)}$, yielding Eqs.~\eqref{eq:dir_ineq} and~\eqref{eq:mass_burn} directly, which match \texttt{verify\_outer.py} (after clearing the positive factor $x^2 w = x(x U + 2)$) and \texttt{mass\_taylor.cpp} term for term. For Tier~1, differentiating $\Phi_1(x, s, \tilde{v}_t) = s^2 + (1+h(x))\tilde{v}_t^2 - 2/x - f(x) - g(x)s$ along Eq.~\eqref{eq:app_polar} gives
+\begin{equation}
+    \Phi_1' = -f' s - g' s^2 + (h' s)\tilde{v}_t^2 - \frac{2h s \tilde{v}_t^2}{x} + \frac{g}{x^2} - \frac{g \tilde{v}_t^2}{x}
+    + \frac{b u}{n}\big[(2s - g)d_r + 2(1+h)\tilde{v}_t d_t\big],
+\end{equation}
+whose maximization over $(d_r, d_t) \in S^1$, substitution $\tilde{v}_t^2 = u_{\mathrm{aux}}/[x(1+h)]$ on $\Phi_1 = 0$, and multiplication by $\mathrm{den} = x^2(1+h) > 0$ reproduces Eq.~\eqref{eq:aniso_poly} and the polynomial checker in \texttt{verify\_outer.py} identically.
+
+\begingroup\small
+\section*{AI Disclosure}
+GPT-Astra-6 and GPT-Astra-6.2 assisted with the development and checking of
+numerical methods and verification code, and with drafting and revision.
+The author is responsible for the final manuscript and its claims.
+
+\begin{thebibliography}{16}\setlength{\itemsep}{2pt}
+\bibitem{leomanni} M.~Leomanni, G.~Bianchini, A.~Garulli, R.~Quartullo, and F.~Scortecci, ``Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach,'' \emph{Journal of Spacecraft and Rockets}, Vol.~58, No.~6, 2021, pp.~1904--1914. \url{https://doi.org/10.2514/1.A34949}.
+\bibitem{taheri} E.~Taheri, I.~Kolmanovsky, and E.~Atkins, ``Shaping Low-Thrust Trajectories with Thrust-Handling Feature,'' \emph{Advances in Space Research}, Vol.~61, No.~3, 2018, pp.~879--890. \url{https://doi.org/10.1016/j.asr.2017.11.006}.
+\bibitem{sidhoum} Y.~Sidhoum and K.~Oguri, ``Pontryagin-Bellman Differential Dynamic Programming for Low-Thrust Trajectory Optimization with Path Constraints,'' \emph{Acta Astronautica}, 2026 (preprint \href{https://arxiv.org/abs/2502.20291}{arXiv:2502.20291}). \url{https://doi.org/10.1016/j.actaastro.2026.04.067}.
+\bibitem{elango} P.~Elango, D.~Luo, A.~G. Kamath, S.~Uzun, T.~Kim, and B.~A\c{c}{\i}kme\c{s}e, ``Continuous-Time Successive Convexification for Constrained Trajectory Optimization,'' \emph{Automatica}, Vol.~180, 2025, Art.~112464. \url{https://doi.org/10.1016/j.automatica.2025.112464}.
+\bibitem{vertovec2023} N.~Vertovec, S.~Ober-Bl\"obaum, and K.~Margellos, ``Multi-Objective Low-Thrust Spacecraft Trajectory Design Using Reachability Analysis,'' \emph{European Journal of Control}, Vol.~69, 2023, Art.~100758. \url{https://doi.org/10.1016/j.ejcon.2022.100758}.
+\bibitem{patel2026} J.~Patel and K.~Subbarao, ``Set-Based Reachability for Low-Thrust Spacecraft in Two-Body and Cislunar Dynamical Systems,'' \href{https://arxiv.org/abs/2601.17155}{arXiv:2601.17155}, 2026.
+\bibitem{mim} G.~Acciarini, D.~Izzo, and Z.~Zhang, ``Reachability for Low-Thrust Trajectories via Maximum Initial Mass,'' \emph{International Symposium on Space Flight Dynamics (ISSFD)}, 2026. \href{https://arxiv.org/abs/2605.23770}{arXiv:2605.23770}.
+\bibitem{wu2025} D.~Wu, N.~Zhang, F.~Jiang, and H.~Baoyin, ``Maximum Hyperbolic Excess Velocity Analysis for Low-Thrust Capture Orbit,'' \emph{Journal of Dynamics and Control}, Vol.~23, No.~6, 2025, pp.~19--25. \url{https://doi.org/10.6052/1672-6553-2024-047}.
+\bibitem{prajna} S.~Prajna and A.~Jadbabaie, ``Safety Verification of Hybrid Systems Using Barrier Certificates,'' \emph{Hybrid Systems: Computation and Control (HSCC)}, Springer LNCS 2993, 2004, pp.~477--492.
+\bibitem{garloff} J.~Garloff, ``Application of Bernstein Expansion to the Solution of Control Problems,'' \emph{Reliable Computing}, Vol.~6, No.~3, 2000, pp.~303--320 (see also \emph{Interval Computations}, No.~2(6), 1993, pp.~154--168).
+\bibitem{cargo} G.~T. Cargo and O.~Shisha, ``The Bernstein Form of a Polynomial,'' \emph{Journal of Research of the National Bureau of Standards}, Vol.~70B, No.~1, 1966, pp.~79--81.
+\bibitem{moore} R.~E. Moore, R.~B. Kearfott, and M.~J. Cloud, \emph{Introduction to Interval Analysis}, SIAM, Philadelphia, 2009.
+\bibitem{liberzon} D.~Liberzon, \emph{Calculus of Variations and Optimal Control Theory: A Concise Introduction}, Princeton University Press, 2012.
+\bibitem{transfer_companion} N. Lucioli, ``Transferring Low-Thrust Reachability Bounds and Trajectory Feasibility Across Spacecraft Designs,'' \href{https://github.com/sickn33/propulsion-certificate-transfer/tree/v1.0.0}{versioned reproduction artifact}, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

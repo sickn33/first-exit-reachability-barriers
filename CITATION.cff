@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite this reproduction artifact."
+type: software
+title: "Computer-Assisted Barrier Certificates for Certified Non-Reachability in Low-Thrust Orbital Escape (reproduction artifact)"
+authors:
+  - family-names: Lucioli
+    given-names: Niccolò
+    orcid: https://orcid.org/0009-0002-6012-442X
+version: 1.0.0
+repository-code: https://github.com/sickn33/first-exit-reachability-barriers
+license:
+  - MIT
+  - CC-BY-4.0

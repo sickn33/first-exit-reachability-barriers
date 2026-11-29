@@ -1,0 +1,1372 @@
+[
+  {
+    "case": 160,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00015750418169432122,
+    "C3": -1.9456584612534108e-10,
+    "position_km": 0.00015750394232165278,
+    "velocity_kms": 7.352572953730808e-11,
+    "mass_kg": 5.409083458918218e-09,
+    "time_s": -0.0003457230063245152
+  },
+  {
+    "case": 161,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.001118179291490236,
+    "C3": 1.4256416949742778e-09,
+    "position_km": 0.0011181811938275057,
+    "velocity_kms": 5.391667139774037e-10,
+    "mass_kg": -3.891507005526762e-08,
+    "time_s": 0.002619853378473584
+  },
+  {
+    "case": 162,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0006374484622389786,
+    "C3": -8.122168493329696e-10,
+    "position_km": 0.0006374440571883199,
+    "velocity_kms": 2.986879777872703e-10,
+    "mass_kg": 2.1719054332791643e-08,
+    "time_s": -0.0015877938390877113
+  },
+  {
+    "case": 163,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0006736777519504642,
+    "C3": -8.340144685980988e-10,
+    "position_km": 0.0006736718942940774,
+    "velocity_kms": 3.011392231506548e-10,
+    "mass_kg": 2.1658244919731118e-08,
+    "time_s": -0.0018006642275411695
+  },
+  {
+    "case": 164,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0011493015299848253,
+    "C3": 1.3771769280523927e-09,
+    "position_km": 0.0011493102931251994,
+    "velocity_kms": 5.100806359315147e-10,
+    "mass_kg": -3.519018576536581e-08,
+    "time_s": 0.003332118522150124
+  },
+  {
+    "case": 165,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.02373139889159128,
+    "C3": 3.4941199045235294e-08,
+    "position_km": 0.023731389040335293,
+    "velocity_kms": 1.2975691285660027e-08,
+    "mass_kg": -1.6456285215071809e-06,
+    "time_s": 0.08069088149501336
+  },
+  {
+    "case": 166,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0003695154222122312,
+    "C3": 1.856437226166463e-10,
+    "position_km": 0.0003692712497630557,
+    "velocity_kms": 1.1501462729796063e-10,
+    "mass_kg": 1.7547577835230754e-08,
+    "time_s": -0.0008523853967733845
+  },
+  {
+    "case": 170,
+    "within_physical_replay_gates": true,
+    "radius_km": -4.6654846052376796e-05,
+    "C3": -9.528147896570911e-11,
+    "position_km": 4.6655208726815284e-05,
+    "velocity_kms": 3.1231308689565046e-11,
+    "mass_kg": 1.9513091142897565e-09,
+    "time_s": -0.0002129533944395394
+  },
+  {
+    "case": 171,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00031623894660395987,
+    "C3": -2.983507815801367e-10,
+    "position_km": 0.0003162387374052957,
+    "velocity_kms": 5.856910157094661e-11,
+    "mass_kg": 7.030444004740843e-09,
+    "time_s": -0.0006346053579580049
+  },
+  {
+    "case": 172,
+    "within_physical_replay_gates": true,
+    "radius_km": -7.902355952364814e-05,
+    "C3": -1.4750237142813205e-10,
+    "position_km": 7.902389189666555e-05,
+    "velocity_kms": 4.190760581839948e-11,
+    "mass_kg": 3.0572672171658155e-09,
+    "time_s": -0.0003114753513265151
+  },
+  {
+    "case": 173,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00017923382833672007,
+    "C3": -2.3250662506413278e-10,
+    "position_km": 0.00017923461943846573,
+    "velocity_kms": 4.721238301609796e-11,
+    "mass_kg": 5.542766801092114e-09,
+    "time_s": -0.00038296195111722396
+  },
+  {
+    "case": 174,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00023848541925619314,
+    "C3": -4.1342118617393453e-10,
+    "position_km": 0.00023840335356629797,
+    "velocity_kms": 9.337636692685509e-11,
+    "mass_kg": 9.55541312741559e-09,
+    "time_s": -0.0005559740947727402
+  },
+  {
+    "case": 175,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0003983150330429055,
+    "C3": -6.426005283444169e-10,
+    "position_km": 0.00039837672159470915,
+    "velocity_kms": 1.331112089384176e-10,
+    "mass_kg": 1.5081689230811435e-08,
+    "time_s": -0.0007192253493242484
+  },
+  {
+    "case": 176,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0003976421571705373,
+    "C3": -6.194051938024359e-10,
+    "position_km": 0.0003976308434412502,
+    "velocity_kms": 1.2884161516515093e-10,
+    "mass_kg": 1.4650498036949955e-08,
+    "time_s": -0.0005456352380619436
+  },
+  {
+    "case": 177,
+    "within_physical_replay_gates": true,
+    "radius_km": 5.957896120358441e-05,
+    "C3": -5.333153918485323e-10,
+    "position_km": 0.0003473104240588095,
+    "velocity_kms": 2.0155700251764584e-10,
+    "mass_kg": 2.1330311961165194e-08,
+    "time_s": -0.0010312202566377172
+  },
+  {
+    "case": 178,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00021537973304151591,
+    "C3": -2.68972843997517e-10,
+    "position_km": 0.00021538163417273622,
+    "velocity_kms": 7.582050207207086e-11,
+    "mass_kg": -1.2211226474434511e-09,
+    "time_s": 3.014961872220709e-05
+  },
+  {
+    "case": 179,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0002925695702655844,
+    "C3": -4.5314019203601674e-10,
+    "position_km": 0.00029255714122571345,
+    "velocity_kms": 1.1616983284093255e-10,
+    "mass_kg": -1.5763484961794916e-09,
+    "time_s": 3.8373359935820224e-05
+  },
+  {
+    "case": 180,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.8241186700247454e-05,
+    "C3": -7.247854457395825e-11,
+    "position_km": 3.824230017863952e-05,
+    "velocity_kms": 2.1711718127508617e-11,
+    "mass_kg": 1.7424775511365453e-09,
+    "time_s": -0.00014720343057578463
+  },
+  {
+    "case": 181,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0060264374740859805,
+    "C3": -6.749589068211215e-09,
+    "position_km": 0.006026439153630712,
+    "velocity_kms": 1.2122008741409619e-09,
+    "mass_kg": 1.2516595843115041e-07,
+    "time_s": -0.016391118288381256
+  },
+  {
+    "case": 182,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.000181418291157712,
+    "C3": -1.723444442713884e-10,
+    "position_km": 0.0001814191266234737,
+    "velocity_kms": 2.889925692985132e-11,
+    "mass_kg": 4.079229176667809e-09,
+    "time_s": -0.0003507679257007915
+  },
+  {
+    "case": 183,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00020901199774365863,
+    "C3": -2.777560403899315e-10,
+    "position_km": 0.00020901592322015072,
+    "velocity_kms": 5.215189378243116e-11,
+    "mass_kg": 6.799402429980006e-09,
+    "time_s": -0.00041335136491033264
+  },
+  {
+    "case": 184,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00018884535257194556,
+    "C3": -3.144898785834016e-10,
+    "position_km": 0.00018884440216437103,
+    "velocity_kms": 6.653434068289515e-11,
+    "mass_kg": 7.409284297210661e-09,
+    "time_s": -0.00044533326391789054
+  },
+  {
+    "case": 185,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00015926087569175705,
+    "C3": -3.801077230747296e-10,
+    "position_km": 0.0001592631069359778,
+    "velocity_kms": 9.048331839864961e-11,
+    "mass_kg": 8.62580867844187e-09,
+    "time_s": -0.0004525670818900893
+  },
+  {
+    "case": 186,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0002534709762992406,
+    "C3": -5.582878603860308e-10,
+    "position_km": 0.00025735795795553667,
+    "velocity_kms": 1.176991297517699e-10,
+    "mass_kg": 1.3207726579089751e-08,
+    "time_s": -0.0004807061111716598
+  },
+  {
+    "case": 187,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0003633245528702673,
+    "C3": -7.598131013253351e-10,
+    "position_km": 0.0003655850706201652,
+    "velocity_kms": 1.51476088129399e-10,
+    "mass_kg": 1.7264574769804142e-08,
+    "time_s": -0.0005702664958576328
+  },
+  {
+    "case": 188,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0010060745067004859,
+    "C3": -2.047392033688311e-09,
+    "position_km": 0.0010060724585807931,
+    "velocity_kms": 4.797244672594204e-10,
+    "mass_kg": 4.412676418708017e-08,
+    "time_s": -0.0011218105304102548
+  },
+  {
+    "case": 189,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00022476933350333182,
+    "C3": -3.5232838868637373e-10,
+    "position_km": 0.00022476914210049754,
+    "velocity_kms": 8.9052132932499e-11,
+    "mass_kg": 2.1241322589737877e-09,
+    "time_s": -3.533134426072856e-05
+  },
+  {
+    "case": 190,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0003059924997617429,
+    "C3": 2.9675927372894284e-10,
+    "position_km": 0.0003059614546217875,
+    "velocity_kms": 4.5009553178116254e-11,
+    "mass_kg": -4.765171590648265e-09,
+    "time_s": 0.0008647809573615297
+  },
+  {
+    "case": 191,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0001397829981537768,
+    "C3": 7.553375980240418e-11,
+    "position_km": 0.00013978282363763091,
+    "velocity_kms": 3.294957765478345e-11,
+    "mass_kg": -1.6221657350712348e-09,
+    "time_s": 0.000225195240238645
+  },
+  {
+    "case": 192,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.578787266934569e-05,
+    "C3": -3.191560904447499e-11,
+    "position_km": 3.578325392719986e-05,
+    "velocity_kms": 4.021418025538033e-12,
+    "mass_kg": 1.1483569650749814e-09,
+    "time_s": 9.524168328887281e-06
+  },
+  {
+    "case": 193,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.577740280303487e-05,
+    "C3": -4.287403765346198e-11,
+    "position_km": 3.577501848064754e-05,
+    "velocity_kms": 6.18017594490612e-12,
+    "mass_kg": 1.4179213359000187e-09,
+    "time_s": 7.802562691644907e-06
+  },
+  {
+    "case": 194,
+    "within_physical_replay_gates": true,
+    "radius_km": 6.172547075919964e-05,
+    "C3": 4.483080573436382e-11,
+    "position_km": 6.172702748122833e-05,
+    "velocity_kms": 9.865758975543662e-12,
+    "mass_kg": -1.1907352881479483e-09,
+    "time_s": 5.973664131652962e-05
+  },
+  {
+    "case": 195,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00044128055995400927,
+    "C3": -7.392984002763114e-10,
+    "position_km": 0.0004412820964273763,
+    "velocity_kms": 1.3987002919993575e-10,
+    "mass_kg": 1.794068782423608e-08,
+    "time_s": -0.0008503194700086937
+  },
+  {
+    "case": 196,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0005377168158858296,
+    "C3": -1.1975003211261992e-09,
+    "position_km": 0.0005377181916307112,
+    "velocity_kms": 2.4607917026867097e-10,
+    "mass_kg": 2.855789160705058e-08,
+    "time_s": -0.0009885213625383253
+  },
+  {
+    "case": 197,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00012272795985725793,
+    "C3": -3.1492519703135713e-10,
+    "position_km": 0.00015641157504145162,
+    "velocity_kms": 7.950590746119433e-11,
+    "mass_kg": 1.0614336076741893e-08,
+    "time_s": -0.00014924476297422916
+  },
+  {
+    "case": 198,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0012899062256821025,
+    "C3": -3.1111619946955216e-09,
+    "position_km": 0.0012767752958676374,
+    "velocity_kms": 5.919489967138114e-10,
+    "mass_kg": 6.741785796293698e-08,
+    "time_s": -0.002002534785690961
+  },
+  {
+    "case": 199,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0019283366118115167,
+    "C3": -4.629631344954532e-09,
+    "position_km": 0.0019284867619444462,
+    "velocity_kms": 9.34398004591385e-10,
+    "mass_kg": 9.665858224927604e-08,
+    "time_s": -0.0023368521546687456
+  },
+  {
+    "case": 200,
+    "within_physical_replay_gates": true,
+    "radius_km": 1.7129449132085027e-05,
+    "C3": 1.7607515367228644e-11,
+    "position_km": 1.712938271330567e-05,
+    "velocity_kms": 2.6865675991073927e-12,
+    "mass_kg": -2.41318076632524e-10,
+    "time_s": 5.2435188837153476e-05
+  },
+  {
+    "case": 201,
+    "within_physical_replay_gates": true,
+    "radius_km": -2.405638746807881e-06,
+    "C3": 7.488863695837011e-12,
+    "position_km": 5.043956995466743e-06,
+    "velocity_kms": 5.139246342901746e-12,
+    "mass_kg": -7.883971253619393e-12,
+    "time_s": 2.403791870999666e-05
+  },
+  {
+    "case": 202,
+    "within_physical_replay_gates": true,
+    "radius_km": -2.4617273163300977e-06,
+    "C3": 5.200229136193002e-12,
+    "position_km": 4.841644934173036e-06,
+    "velocity_kms": 3.707800668550828e-12,
+    "mass_kg": -9.63215618376978e-11,
+    "time_s": 8.085397903477583e-07
+  },
+  {
+    "case": 203,
+    "within_physical_replay_gates": true,
+    "radius_km": -7.634364767187662e-05,
+    "C3": -3.301781070774723e-11,
+    "position_km": 7.633958378845692e-05,
+    "velocity_kms": 1.9261156308426533e-11,
+    "mass_kg": 1.0729056532099435e-09,
+    "time_s": -4.6428014881489904e-05
+  },
+  {
+    "case": 204,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.917038733533218e-06,
+    "C3": 3.182232255483086e-12,
+    "position_km": 1.543048733407523e-05,
+    "velocity_kms": 2.7904921282345114e-12,
+    "mass_kg": 2.0498325259410421e-10,
+    "time_s": 4.428215642649852e-05
+  },
+  {
+    "case": 205,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0004539719075416997,
+    "C3": 6.883501546539605e-10,
+    "position_km": 0.0004539722289785982,
+    "velocity_kms": 1.2110069803935987e-10,
+    "mass_kg": -1.502067914493921e-08,
+    "time_s": 0.0010773777334904975
+  },
+  {
+    "case": 206,
+    "within_physical_replay_gates": true,
+    "radius_km": 6.666014310576429e-05,
+    "C3": 8.92088625192855e-11,
+    "position_km": 6.665806254641887e-05,
+    "velocity_kms": 1.3748040046392861e-11,
+    "mass_kg": -2.247617369999233e-09,
+    "time_s": 7.25656776097661e-05
+  },
+  {
+    "case": 207,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.3916757990084534e-06,
+    "C3": -5.74384984020071e-12,
+    "position_km": 7.148576808743849e-06,
+    "velocity_kms": 3.4811057673081e-12,
+    "mass_kg": 2.9204971774277055e-10,
+    "time_s": 5.546029588545079e-06
+  },
+  {
+    "case": 208,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00018785071527241824,
+    "C3": 4.313807089317834e-10,
+    "position_km": 0.00011340981634748832,
+    "velocity_kms": 4.599389004292565e-11,
+    "mass_kg": -4.12640199787262e-09,
+    "time_s": 9.595799420579688e-05
+  },
+  {
+    "case": 209,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0020408942183192096,
+    "C3": -5.676355829820068e-09,
+    "position_km": 0.002087456278649006,
+    "velocity_kms": 1.0868330558827282e-09,
+    "mass_kg": 1.2552447692382174e-07,
+    "time_s": -0.0034326203255199287
+  },
+  {
+    "case": 210,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.741201068081068e-05,
+    "C3": -2.211022587049481e-11,
+    "position_km": 3.741283481631084e-05,
+    "velocity_kms": 7.931941069165238e-12,
+    "mass_kg": 5.287442705892431e-10,
+    "time_s": -5.142681982105437e-05
+  },
+  {
+    "case": 211,
+    "within_physical_replay_gates": true,
+    "radius_km": -7.225965196306561e-05,
+    "C3": -2.256081432783219e-11,
+    "position_km": 7.226429494312985e-05,
+    "velocity_kms": 2.4492553891790974e-11,
+    "mass_kg": 6.443268141254066e-10,
+    "time_s": -7.359249240054995e-05
+  },
+  {
+    "case": 212,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.367707283632626e-05,
+    "C3": -2.7494673204842002e-11,
+    "position_km": 3.367645645365094e-05,
+    "velocity_kms": 4.672955925674713e-12,
+    "mass_kg": 5.159017657518916e-10,
+    "time_s": -7.102545542359034e-05
+  },
+  {
+    "case": 213,
+    "within_physical_replay_gates": true,
+    "radius_km": -2.6012008925420103e-05,
+    "C3": -8.89666118553123e-12,
+    "position_km": 2.6016868944294492e-05,
+    "velocity_kms": 7.470753244770149e-12,
+    "mass_kg": 3.0858704480607457e-10,
+    "time_s": -1.852263207925948e-05
+  },
+  {
+    "case": 214,
+    "within_physical_replay_gates": true,
+    "radius_km": 3.3628462742740336e-05,
+    "C3": 2.689481970463703e-11,
+    "position_km": 3.362765730900012e-05,
+    "velocity_kms": 4.830280637277025e-12,
+    "mass_kg": -6.076339431615452e-10,
+    "time_s": 5.5266615251261026e-05
+  },
+  {
+    "case": 215,
+    "within_physical_replay_gates": true,
+    "radius_km": 9.694703583826936e-05,
+    "C3": 8.625489211766535e-11,
+    "position_km": 9.694579305761317e-05,
+    "velocity_kms": 1.3040991668882695e-11,
+    "mass_kg": -2.559694678438973e-09,
+    "time_s": 5.368950151571578e-05
+  },
+  {
+    "case": 216,
+    "within_physical_replay_gates": true,
+    "radius_km": -4.713926433115034e-05,
+    "C3": -5.47719647414624e-11,
+    "position_km": 4.7138249933520726e-05,
+    "velocity_kms": 7.687710059063574e-12,
+    "mass_kg": 1.7219964343340166e-09,
+    "time_s": -7.937831705999665e-06
+  },
+  {
+    "case": 217,
+    "within_physical_replay_gates": true,
+    "radius_km": 3.814957537002783e-06,
+    "C3": 2.8223867687415805e-11,
+    "position_km": 8.787784597961288e-06,
+    "velocity_kms": 8.610194608928073e-12,
+    "mass_kg": -5.111316925265896e-10,
+    "time_s": 2.811750921110493e-05
+  },
+  {
+    "case": 218,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00041067975819407816,
+    "C3": 1.260336279784724e-09,
+    "position_km": 0.00035877729969463533,
+    "velocity_kms": 2.1551993872988145e-10,
+    "mass_kg": -2.4910423168655882e-08,
+    "time_s": 0.0007768929895803064
+  },
+  {
+    "case": 219,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0007320794140797773,
+    "C3": 1.9718768839993572e-09,
+    "position_km": 0.0006394048381986597,
+    "velocity_kms": 3.0155712408033455e-10,
+    "mass_kg": -3.860236796882077e-08,
+    "time_s": 0.000369847005316374
+  },
+  {
+    "case": 220,
+    "within_physical_replay_gates": true,
+    "radius_km": -7.788346586715988e-05,
+    "C3": -3.287674529358615e-11,
+    "position_km": 7.788478144499769e-05,
+    "velocity_kms": 2.2488480299786726e-11,
+    "mass_kg": 9.683043256103474e-10,
+    "time_s": -7.207993887640129e-05
+  },
+  {
+    "case": 221,
+    "within_physical_replay_gates": true,
+    "radius_km": -2.5952555041726554e-05,
+    "C3": -8.191156086745366e-12,
+    "position_km": 2.5954753417339922e-05,
+    "velocity_kms": 8.685095443928283e-12,
+    "mass_kg": 3.7191333346342503e-10,
+    "time_s": -5.472246489806121e-06
+  },
+  {
+    "case": 222,
+    "within_physical_replay_gates": true,
+    "radius_km": -4.8642251032447345e-05,
+    "C3": -2.1786294990278066e-11,
+    "position_km": 4.864470056493417e-05,
+    "velocity_kms": 1.254245662570841e-11,
+    "mass_kg": 7.496928078332132e-10,
+    "time_s": -3.060154020198322e-05
+  },
+  {
+    "case": 223,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.420841855160006e-05,
+    "C3": -3.169242646094972e-12,
+    "position_km": 3.4204129250978565e-05,
+    "velocity_kms": 1.3400499338652918e-11,
+    "mass_kg": 7.430445148060016e-11,
+    "time_s": -3.912963669789455e-05
+  },
+  {
+    "case": 224,
+    "within_physical_replay_gates": true,
+    "radius_km": 9.641643797058918e-05,
+    "C3": 6.469258462260541e-11,
+    "position_km": 9.6419583373694e-05,
+    "velocity_kms": 1.5437177471448258e-11,
+    "mass_kg": -1.752020750700467e-09,
+    "time_s": 0.00011426235128462027
+  },
+  {
+    "case": 225,
+    "within_physical_replay_gates": true,
+    "radius_km": -8.6377331873706e-05,
+    "C3": -6.824407705607882e-11,
+    "position_km": 8.637825770163311e-05,
+    "velocity_kms": 1.1928768829309212e-11,
+    "mass_kg": 1.970241192417177e-09,
+    "time_s": -7.974415825791064e-05
+  },
+  {
+    "case": 226,
+    "within_physical_replay_gates": true,
+    "radius_km": 4.4723903565625274e-05,
+    "C3": 4.8658632678666436e-11,
+    "position_km": 4.472054111611446e-05,
+    "velocity_kms": 6.3187069397906765e-12,
+    "mass_kg": -1.4724013674971559e-09,
+    "time_s": 2.4462171527745675e-05
+  },
+  {
+    "case": 227,
+    "within_physical_replay_gates": true,
+    "radius_km": 3.874392724506492e-05,
+    "C3": 5.4429794005272925e-11,
+    "position_km": 3.8746896785425716e-05,
+    "velocity_kms": 8.531213625335356e-12,
+    "mass_kg": -1.5048606805123654e-09,
+    "time_s": 1.5469856368935055e-05
+  },
+  {
+    "case": 228,
+    "within_physical_replay_gates": true,
+    "radius_km": -3.6751100369940556e-06,
+    "C3": -5.775202538416124e-11,
+    "position_km": 1.7074866952173865e-05,
+    "velocity_kms": 1.476826860662148e-11,
+    "mass_kg": 1.6546428116548384e-09,
+    "time_s": -1.1218105304102547e-05
+  },
+  {
+    "case": 229,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0021454676169554146,
+    "C3": 7.0550001396441075e-09,
+    "position_km": 0.0020774616352602472,
+    "velocity_kms": 1.283412615034896e-09,
+    "mass_kg": -1.604338698002472e-07,
+    "time_s": 0.0038650415471585013
+  },
+  {
+    "case": 230,
+    "within_physical_replay_gates": true,
+    "radius_km": 4.128436552062453e-05,
+    "C3": 7.695581722257435e-12,
+    "position_km": 4.1286880064546124e-05,
+    "velocity_kms": 1.6928929395364802e-11,
+    "mass_kg": -1.0048406551277367e-10,
+    "time_s": 6.28662744213738e-05
+  },
+  {
+    "case": 231,
+    "within_physical_replay_gates": true,
+    "radius_km": -1.0873890973272182e-05,
+    "C3": -1.4188185348817939e-11,
+    "position_km": 1.087626780358617e-05,
+    "velocity_kms": 2.8330961098331114e-12,
+    "mass_kg": 1.993072373807081e-11,
+    "time_s": -7.361708676679627e-05
+  },
+  {
+    "case": 232,
+    "within_physical_replay_gates": true,
+    "radius_km": -9.826773468861916e-05,
+    "C3": -3.9761915981983975e-11,
+    "position_km": 9.827349620328832e-05,
+    "velocity_kms": 2.7460365241564335e-11,
+    "mass_kg": 1.0608958156410608e-09,
+    "time_s": -0.00011609155727419029
+  },
+  {
+    "case": 233,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.009594804045689017,
+    "C3": -1.0108453685209184e-08,
+    "position_km": 0.0095947999815927,
+    "velocity_kms": 1.4351081400447453e-09,
+    "mass_kg": 1.847823072331778e-07,
+    "time_s": -0.02851727218866417
+  },
+  {
+    "case": 234,
+    "within_physical_replay_gates": true,
+    "radius_km": 7.040199854048979e-05,
+    "C3": 2.6741941994146146e-11,
+    "position_km": 7.040176486350054e-05,
+    "velocity_kms": 1.778774694251298e-11,
+    "mass_kg": -8.329381628868759e-10,
+    "time_s": 5.3732541656646835e-05
+  },
+  {
+    "case": 235,
+    "within_physical_replay_gates": true,
+    "radius_km": -8.921092640596838e-05,
+    "C3": -5.842792916155304e-11,
+    "position_km": 8.92124534026505e-05,
+    "velocity_kms": 1.4594882050727028e-11,
+    "mass_kg": 1.8091284026411358e-09,
+    "time_s": -6.857524168630075e-05
+  },
+  {
+    "case": 236,
+    "within_physical_replay_gates": true,
+    "radius_km": -5.958737448901274e-05,
+    "C3": -7.618528030661764e-11,
+    "position_km": 5.958682784884268e-05,
+    "velocity_kms": 1.0786944386296158e-11,
+    "mass_kg": 2.344766603101789e-09,
+    "time_s": -3.629206169222542e-05
+  },
+  {
+    "case": 237,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.003068927213025745,
+    "C3": -6.962869836257823e-09,
+    "position_km": 0.003068927163322853,
+    "velocity_kms": 1.318274605731904e-09,
+    "mass_kg": 1.6970596039556085e-07,
+    "time_s": -0.008147830702193866
+  },
+  {
+    "case": 238,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00015239638262983134,
+    "C3": -4.666871333824929e-10,
+    "position_km": 0.00015239251440541638,
+    "velocity_kms": 9.064633140953054e-11,
+    "mass_kg": 1.1990406445505641e-08,
+    "time_s": -0.00028238636464868053
+  },
+  {
+    "case": 239,
+    "within_physical_replay_gates": true,
+    "radius_km": -1.8557838035917485e-05,
+    "C3": -6.038058941726376e-11,
+    "position_km": 5.2137504235887845e-05,
+    "velocity_kms": 4.227497156221841e-11,
+    "mass_kg": 5.3580428982513695e-09,
+    "time_s": -3.388796239164768e-05
+  },
+  {
+    "case": 240,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.009904722558355417,
+    "C3": -7.891522579030204e-09,
+    "position_km": 0.009904722368045354,
+    "velocity_kms": 4.664522128224923e-09,
+    "mass_kg": 2.367683453741165e-07,
+    "time_s": -0.058646102522801564
+  },
+  {
+    "case": 241,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.008694263173934956,
+    "C3": -6.975505284501082e-09,
+    "position_km": 0.008694270372174491,
+    "velocity_kms": 4.274418076921209e-09,
+    "mass_kg": 3.2222647772250923e-07,
+    "time_s": -0.05610320491631271
+  },
+  {
+    "case": 242,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00046960061351526857,
+    "C3": -5.306068889820992e-09,
+    "position_km": 0.007539233906030622,
+    "velocity_kms": 3.447489242500156e-09,
+    "mass_kg": 3.7460729968574746e-06,
+    "time_s": -0.6522282543368753
+  },
+  {
+    "case": 243,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0025457350931033886,
+    "C3": 7.039133720354585e-10,
+    "position_km": 0.002544816270824739,
+    "velocity_kms": 1.1060621568034446e-09,
+    "mass_kg": -1.3066629868940804e-06,
+    "time_s": 0.22751035712214357
+  },
+  {
+    "case": 250,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.000978780873961483,
+    "C3": -9.92538942916028e-10,
+    "position_km": 0.000978780822629245,
+    "velocity_kms": 4.69662088572902e-10,
+    "mass_kg": 2.6397110497455856e-08,
+    "time_s": -0.0027003445906062266
+  },
+  {
+    "case": 251,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.002623593506076162,
+    "C3": 2.68977724815489e-09,
+    "position_km": 0.0026235937743638643,
+    "velocity_kms": 1.2781794339580803e-09,
+    "mass_kg": -7.085921682747909e-08,
+    "time_s": 0.00763056199130127
+  },
+  {
+    "case": 252,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0020634266793533697,
+    "C3": -2.1502082891977636e-09,
+    "position_km": 0.0020634272132485157,
+    "velocity_kms": 1.0118799749183075e-09,
+    "mass_kg": 5.483095444347441e-08,
+    "time_s": -0.00681329734952763
+  },
+  {
+    "case": 253,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0016616291070288298,
+    "C3": 1.7488969716872305e-09,
+    "position_km": 0.001661629502132945,
+    "velocity_kms": 8.379944170761985e-10,
+    "mass_kg": -4.3487025314092875e-08,
+    "time_s": 0.006478604916464589
+  },
+  {
+    "case": 254,
+    "within_physical_replay_gates": true,
+    "radius_km": -1.6948283052528266e-05,
+    "C3": -6.3158367424875905e-12,
+    "position_km": 1.6958234181401026e-05,
+    "velocity_kms": 5.818221948833136e-12,
+    "mass_kg": -1.1810082911622999e-09,
+    "time_s": 0.00010716995091833784
+  },
+  {
+    "case": 255,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.038618760741166734,
+    "C3": 4.051899948898097e-08,
+    "position_km": 0.03861875289625972,
+    "velocity_kms": 1.646588289004413e-08,
+    "mass_kg": 3.3022897416579156e-07,
+    "time_s": -0.02874571081095155
+  },
+  {
+    "case": 260,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.005500937683451582,
+    "C3": 6.69689470214873e-09,
+    "position_km": 0.005500937730913384,
+    "velocity_kms": 2.8782666540799067e-09,
+    "mass_kg": -1.7181269285071465e-07,
+    "time_s": 0.010843551551945784
+  },
+  {
+    "case": 261,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.006765129169626732,
+    "C3": -8.2817022267756e-09,
+    "position_km": 0.006765129054177211,
+    "velocity_kms": 3.5251375514814177e-09,
+    "mass_kg": 2.1072745182149077e-07,
+    "time_s": -0.013671633132243833
+  },
+  {
+    "case": 262,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.000415213397268559,
+    "C3": -5.211223397250109e-10,
+    "position_km": 0.0004152110102858159,
+    "velocity_kms": 2.071197675282734e-10,
+    "mass_kg": 1.2535788518341917e-08,
+    "time_s": -0.0009530655092984748
+  },
+  {
+    "case": 263,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00025253747554049256,
+    "C3": 3.1120628296577024e-10,
+    "position_km": 0.00025253979916065207,
+    "velocity_kms": 1.212321620272268e-10,
+    "mass_kg": -7.1513272525969285e-09,
+    "time_s": 0.0006447659055135158
+  },
+  {
+    "case": 264,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0008963538600392269,
+    "C3": 1.104090596726337e-09,
+    "position_km": 0.0008963651783975824,
+    "velocity_kms": 4.297552201746593e-10,
+    "mass_kg": -2.4711538482158346e-08,
+    "time_s": 0.0026887237525548406
+  },
+  {
+    "case": 265,
+    "within_physical_replay_gates": true,
+    "radius_km": 1.998342251127383e-05,
+    "C3": -4.5036196993919475e-12,
+    "position_km": 3.028542013870388e-05,
+    "velocity_kms": 8.707234351459203e-12,
+    "mass_kg": 3.27449328763052e-09,
+    "time_s": -0.00019084613347987884
+  },
+  {
+    "case": 266,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00024825530021936967,
+    "C3": 3.316027452626713e-10,
+    "position_km": 0.00024824275616151304,
+    "velocity_kms": 1.171958096878689e-10,
+    "mass_kg": -7.015015235367628e-10,
+    "time_s": 4.091272825075272e-05
+  },
+  {
+    "case": 270,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.001131424420221009,
+    "C3": 1.428067284861503e-09,
+    "position_km": 0.001131424152267437,
+    "velocity_kms": 4.6096715444233035e-10,
+    "mass_kg": -3.07532168619673e-08,
+    "time_s": 0.0026186943689642263
+  },
+  {
+    "case": 271,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0008847388521006678,
+    "C3": 1.1542411193499191e-09,
+    "position_km": 0.000884738089964305,
+    "velocity_kms": 3.679335318597279e-10,
+    "mass_kg": -2.493300921280195e-08,
+    "time_s": 0.002037560237521501
+  },
+  {
+    "case": 272,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.028633303547993448,
+    "C3": -4.169900327810616e-08,
+    "position_km": 0.028633388830041958,
+    "velocity_kms": 1.2873625643774993e-08,
+    "mass_kg": 9.078174445509291e-07,
+    "time_s": -0.0659885876279639
+  },
+  {
+    "case": 273,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0001484385862024453,
+    "C3": 2.0951024248816452e-10,
+    "position_km": 0.00014846135929065757,
+    "velocity_kms": 6.348870888632868e-11,
+    "mass_kg": -4.36276148541026e-09,
+    "time_s": 0.0003327863696789511
+  },
+  {
+    "case": 274,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0001354133246641993,
+    "C3": -1.654855141808298e-10,
+    "position_km": 0.00013538449584581247,
+    "velocity_kms": 5.214662781145156e-11,
+    "mass_kg": 3.780885826643043e-09,
+    "time_s": -0.00023754161209429747
+  },
+  {
+    "case": 275,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0027204195775661615,
+    "C3": -3.5868068515299e-09,
+    "position_km": 0.002720350194919575,
+    "velocity_kms": 1.1483809692386583e-09,
+    "mass_kg": 7.599557294568626e-08,
+    "time_s": -0.00649666640417673
+  },
+  {
+    "case": 276,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0001767298476313499,
+    "C3": -7.052136652418994e-11,
+    "position_km": 0.0001767416681536648,
+    "velocity_kms": 5.5861231016289204e-11,
+    "mass_kg": -1.0011453666081138e-08,
+    "time_s": 0.00043489602974210867
+  },
+  {
+    "case": 277,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.000547453604592988,
+    "C3": -9.26881460472373e-10,
+    "position_km": 0.0005474742250494566,
+    "velocity_kms": 2.8302229717521495e-10,
+    "mass_kg": -3.2677904826527993e-09,
+    "time_s": 0.00014103639323951998
+  },
+  {
+    "case": 280,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0002101272254676587,
+    "C3": -2.3867971115304485e-10,
+    "position_km": 0.00021012800929731928,
+    "velocity_kms": 5.61423623371685e-11,
+    "mass_kg": 5.09796205250268e-09,
+    "time_s": -0.00045237032696011876
+  },
+  {
+    "case": 281,
+    "within_physical_replay_gates": true,
+    "radius_km": -6.256100348318228e-05,
+    "C3": -1.1495330382027547e-10,
+    "position_km": 6.25610191068264e-05,
+    "velocity_kms": 3.6836325351595714e-11,
+    "mass_kg": 1.9274057350138207e-09,
+    "time_s": -0.0002611368322118604
+  },
+  {
+    "case": 282,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.006497858161682245,
+    "C3": -9.022008001791093e-09,
+    "position_km": 0.006497857795787655,
+    "velocity_kms": 2.25556068786411e-09,
+    "mass_kg": 1.8729725770327832e-07,
+    "time_s": -0.01588376725567749
+  },
+  {
+    "case": 283,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00012365996492081876,
+    "C3": -1.9486712243832471e-10,
+    "position_km": 0.00012364855644108043,
+    "velocity_kms": 4.89303368108303e-11,
+    "mass_kg": 4.07173295080554e-09,
+    "time_s": -0.00030430301926993213
+  },
+  {
+    "case": 284,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00013245988755505777,
+    "C3": 2.2362423024446798e-10,
+    "position_km": 0.00013246266950359101,
+    "velocity_kms": 5.597671193313388e-11,
+    "mass_kg": -4.2877326689172435e-09,
+    "time_s": 0.00040995119377677894
+  },
+  {
+    "case": 285,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0007741063922608759,
+    "C3": -1.0719954923743558e-09,
+    "position_km": 0.0007741030028485035,
+    "velocity_kms": 2.6639323874782397e-10,
+    "mass_kg": 2.240006180542764e-08,
+    "time_s": -0.0014804609504929917
+  },
+  {
+    "case": 286,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0007003807720523979,
+    "C3": 1.1026257684676466e-09,
+    "position_km": 0.0007003813839151225,
+    "velocity_kms": 3.843486479785064e-10,
+    "mass_kg": -2.4102557449889872e-08,
+    "time_s": 0.0014948056146061575
+  },
+  {
+    "case": 287,
+    "within_physical_replay_gates": true,
+    "radius_km": 6.144166259741724e-05,
+    "C3": 6.474909497455883e-11,
+    "position_km": 6.142201770947781e-05,
+    "velocity_kms": 2.2202928976192106e-11,
+    "mass_kg": 1.9166518372415453e-09,
+    "time_s": -6.652776069629463e-05
+  },
+  {
+    "case": 290,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00010267797891015107,
+    "C3": -1.062985927916342e-10,
+    "position_km": 0.00010267733022002493,
+    "velocity_kms": 2.220942446320494e-11,
+    "mass_kg": 2.3135287019471207e-09,
+    "time_s": -0.0002200888349467529
+  },
+  {
+    "case": 291,
+    "within_physical_replay_gates": true,
+    "radius_km": -2.5771949847865015e-05,
+    "C3": -8.058582273706705e-11,
+    "position_km": 2.577127658852343e-05,
+    "velocity_kms": 3.1716045661348955e-11,
+    "mass_kg": 1.42301148642332e-09,
+    "time_s": -0.00016158498623832006
+  },
+  {
+    "case": 292,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.007297775017942058,
+    "C3": -9.777721576842424e-09,
+    "position_km": 0.007297774542145427,
+    "velocity_kms": 2.235309294909049e-09,
+    "mass_kg": 1.9968827025262925e-07,
+    "time_s": -0.01822276834309701
+  },
+  {
+    "case": 293,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00015929546364296243,
+    "C3": -2.4636132023303503e-10,
+    "position_km": 0.00015929440679885972,
+    "velocity_kms": 5.777736934479287e-11,
+    "mass_kg": 5.322672635976744e-09,
+    "time_s": -0.00037980464935035265
+  },
+  {
+    "case": 294,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00023130028653849875,
+    "C3": -3.4923230973760155e-10,
+    "position_km": 0.00023129502075662202,
+    "velocity_kms": 7.447011192778194e-11,
+    "mass_kg": 7.965361925599268e-09,
+    "time_s": -0.0003942046507875728
+  },
+  {
+    "case": 295,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00026627805330204523,
+    "C3": -4.000705322582121e-10,
+    "position_km": 0.00026627672871344557,
+    "velocity_kms": 8.765044548681653e-11,
+    "mass_kg": 8.588010524945844e-09,
+    "time_s": -0.00048057084215730503
+  },
+  {
+    "case": 296,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0006212173650287411,
+    "C3": -9.228782182901796e-10,
+    "position_km": 0.0006212111293657037,
+    "velocity_kms": 2.27977132886465e-10,
+    "mass_kg": 1.8984944949451688e-08,
+    "time_s": -0.0010725664605935612
+  },
+  {
+    "case": 297,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.00011592460333611143,
+    "C3": 8.52462544997934e-11,
+    "position_km": 0.0001159100610544247,
+    "velocity_kms": 3.341141321242885e-11,
+    "mass_kg": 2.5064849085154606e-09,
+    "time_s": -7.323587408997831e-05
+  },
+  {
+    "case": 298,
+    "within_physical_replay_gates": true,
+    "radius_km": 0.0002540038177097017,
+    "C3": 4.1062664379865055e-10,
+    "position_km": 0.00025400023407804037,
+    "velocity_kms": 1.1411988857531481e-10,
+    "mass_kg": 3.3230626028668553e-09,
+    "time_s": -9.743058188479526e-05
+  },
+  {
+    "case": 300,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0010180015540474869,
+    "C3": -1.1732413684872844e-09,
+    "position_km": 0.00101800063979411,
+    "velocity_kms": 2.4072788551379496e-10,
+    "mass_kg": 2.3338307786335832e-08,
+    "time_s": -0.0025601905202557933
+  },
+  {
+    "case": 301,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.05806401641926527,
+    "C3": -6.949670386391382e-08,
+    "position_km": 0.058064016014157886,
+    "velocity_kms": 1.4542333441732384e-08,
+    "mass_kg": 1.3679218686668548e-06,
+    "time_s": -0.14947572559335257
+  },
+  {
+    "case": 302,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00021361761714902626,
+    "C3": -2.592939751799861e-10,
+    "position_km": 0.0002136189803146831,
+    "velocity_kms": 5.137861294529224e-11,
+    "mass_kg": 6.068990865415458e-09,
+    "time_s": -0.0004164748494236152
+  },
+  {
+    "case": 303,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0011093956345411583,
+    "C3": -1.6889724618884827e-09,
+    "position_km": 0.0011093947427506536,
+    "velocity_kms": 3.815049479532986e-10,
+    "mass_kg": 3.548277494047625e-08,
+    "time_s": -0.0027991309369303505
+  },
+  {
+    "case": 304,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00027174687579235976,
+    "C3": -4.424646204981286e-10,
+    "position_km": 0.00027174780608620497,
+    "velocity_kms": 9.476169385749909e-11,
+    "mass_kg": 1.0427195329398842e-08,
+    "time_s": -0.0004775026949680766
+  },
+  {
+    "case": 305,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00013699520928662422,
+    "C3": -2.5408797288406504e-10,
+    "position_km": 0.00013709971418674968,
+    "velocity_kms": 5.454022374518801e-11,
+    "mass_kg": 5.997309870942047e-09,
+    "time_s": -0.00025590745508873665
+  },
+  {
+    "case": 306,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0006213562777192578,
+    "C3": -9.854532745379174e-10,
+    "position_km": 0.000621351704177211,
+    "velocity_kms": 2.0928885676955923e-10,
+    "mass_kg": 2.1341480083147957e-08,
+    "time_s": -0.0009745517625104159
+  },
+  {
+    "case": 307,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.011230253065045758,
+    "C3": -2.3897201995026762e-08,
+    "position_km": 0.011230253499350078,
+    "velocity_kms": 7.456442632682806e-09,
+    "mass_kg": 5.621377188735899e-07,
+    "time_s": -0.025658373867459484
+  },
+  {
+    "case": 308,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00011399814793492168,
+    "C3": -1.6386048073968595e-10,
+    "position_km": 0.0001140017724532465,
+    "velocity_kms": 4.5712828004387644e-11,
+    "mass_kg": -2.0784075016599957e-09,
+    "time_s": 5.1349962426534626e-05
+  },
+  {
+    "case": 310,
+    "within_physical_replay_gates": true,
+    "radius_km": 6.854191461323467e-05,
+    "C3": 3.859994724454639e-11,
+    "position_km": 6.854420433469036e-05,
+    "velocity_kms": 1.7063663177003932e-11,
+    "mass_kg": -7.723088835120961e-10,
+    "time_s": 0.00012237849214590576
+  },
+  {
+    "case": 311,
+    "within_physical_replay_gates": true,
+    "radius_km": -6.163628993365932e-05,
+    "C3": -6.549044639925228e-11,
+    "position_km": 6.163465998635601e-05,
+    "velocity_kms": 1.2596711543038225e-11,
+    "mass_kg": 1.1819372147670038e-09,
+    "time_s": -0.00016833921406871557
+  },
+  {
+    "case": 312,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00016956023275122332,
+    "C3": -2.1489471313529407e-10,
+    "position_km": 0.00016956131735189076,
+    "velocity_kms": 4.3108532888716736e-11,
+    "mass_kg": 5.0015511732226514e-09,
+    "time_s": -0.00037925435040559125
+  },
+  {
+    "case": 313,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00022195237858002768,
+    "C3": -2.9792407429951595e-10,
+    "position_km": 0.00022195089483360465,
+    "velocity_kms": 5.944121375706386e-11,
+    "mass_kg": 6.960097831409939e-09,
+    "time_s": -0.00046573736501499347
+  },
+  {
+    "case": 314,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00031618267107253926,
+    "C3": -5.066722597035778e-10,
+    "position_km": 0.0003161815460759509,
+    "velocity_kms": 1.0584852054097582e-10,
+    "mass_kg": 1.2135821680914205e-08,
+    "time_s": -0.0005741862229781399
+  },
+  {
+    "case": 315,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0005592376260877074,
+    "C3": -1.0009792994480904e-09,
+    "position_km": 0.0005597278346887798,
+    "velocity_kms": 2.091836060913962e-10,
+    "mass_kg": 2.3033798868254962e-08,
+    "time_s": -0.0010281644066316119
+  },
+  {
+    "case": 316,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0004598419502659965,
+    "C3": -7.484868280727142e-10,
+    "position_km": 0.00046006568588334546,
+    "velocity_kms": 1.4741617236232567e-10,
+    "mass_kg": 1.7697879162170693e-08,
+    "time_s": -0.0004661923607905504
+  },
+  {
+    "case": 317,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.0005690656522012886,
+    "C3": -9.768779118957127e-10,
+    "position_km": 0.0005690631453276138,
+    "velocity_kms": 2.40228218510068e-10,
+    "mass_kg": 2.164364287793319e-08,
+    "time_s": -0.0007438965729650879
+  },
+  {
+    "case": 318,
+    "within_physical_replay_gates": true,
+    "radius_km": -0.00016610237244017866,
+    "C3": -2.0264678823878057e-10,
+    "position_km": 0.00016610055026462222,
+    "velocity_kms": 5.892270683636446e-11,
+    "mass_kg": -2.701110002334417e-09,
+    "time_s": 5.8577631807171805e-05
+  }
+]
